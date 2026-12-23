@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>FanQuake social tracker</title><style>
+
+.fq{display:grid;gap:var(--cds-gap-xl);font-variant-numeric:tabular-nums}
+.fq h1{font-size:var(--cds-font-size-title);font-weight:600;margin:0}
+.fq h2{font-size:var(--cds-font-size-heading);font-weight:600;margin:0 0 var(--cds-gap-xs)}
+.fq p{margin:0}.fq-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fq-lead{font-size:var(--cds-font-size-heading);margin:var(--cds-gap-sm) 0!important;line-height:1.45}
+.fq-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--cds-gap-md)}
+.fq-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--cds-gap-md)}
+.fq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:var(--cds-gap-md)}
+.fq-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.fq-big{font-size:28px;font-weight:600;line-height:1.2;white-space:nowrap}
+.fq-chart{position:relative;min-height:230px;margin-top:var(--cds-gap-sm)}
+.fq-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary)}
+.fq-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.fq-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.fq-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);max-width:210px}
+.fq-by{margin-top:10px;padding-top:8px;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);display:grid;gap:4px}
+.fq-by div{display:flex;justify-content:space-between;gap:10px}.fq-by span{color:var(--color-fg-muted)}.fq-by b{font-weight:600}
+.fq-off{opacity:.55}
+.fq-chead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.fq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:12px}
+.fq-stats span{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fq-wide{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.fq-stats b{font-weight:600}
+.fq-up{color:var(--color-ok)}.fq-down{color:var(--color-bad)}
+.fq a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fq-scroll{overflow-x:auto}
+.fq table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.fq th,.fq td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.fq th:first-child,.fq td:first-child,.fq .l{text-align:left}
+.fq td:first-child{white-space:normal;min-width:190px}
+.fq th{color:var(--color-fg-muted);font-weight:500;font-size:var(--cds-font-size-caption)}
+.fq th button{all:unset;cursor:pointer}.fq th button:hover{text-decoration:underline}.fq th button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.fq th[aria-sort] button{color:var(--color-fg);font-weight:600}
+.fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
+:root{--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-gap-xs:4px;--cds-gap-sm:10px;--cds-gap-md:18px;--cds-gap-xl:28px;--cds-pad-lg:20px;--cds-radius:10px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--bg:#f8f8f7;--color-panel:#fff;--cds-surface-popover:#fff;--color-border-line:#e4e3df;--cds-border:#d5d4cf;--cds-chart-grid:#ebeae6;--color-fg:#141413;--color-fg-muted:#66655f;--cds-text-secondary:#66655f;--color-ok:#1d7a43;--color-bad:#b3372f;--cds-shadow-popover:0 4px 16px #0002;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--color-panel:#1f1f1d;--cds-surface-popover:#2a2a28;--color-border-line:#363633;--cds-border:#454541;--cds-chart-grid:#30302d;--color-fg:#f2f1ec;--color-fg-muted:#a8a79f;--cds-text-secondary:#a8a79f;--color-ok:#62c58a;--color-bad:#ee8279;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--color-fg);font:14px/1.45 var(--font-anthropic-sans)}main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+.fq>*{min-width:0}select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-panel);color:inherit}
+.fq-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}.fq-chead>*{min-width:0;overflow-wrap:anywhere}.fq-chead>:last-child{flex:none}
+@media(max-width:480px){.fq-row select{width:100%}}
+</style></head><body><main>
+<div class="fq">
+<header>
+<h1 id="title">FanQuake social tracker</h1>
+<p class="fq-sub">Updated as of <span data-draw="updated" data-source="accounts" data-field="updated">—</span></p>
+<p class="fq-lead">Posts from the last 7 days have <b data-draw="k-views" data-source="totals" data-row="0" data-field="views">—</b> views. The most-viewed is <b data-draw="top-post" data-source="totals" data-row="0" data-field="top_post">—</b> with <b data-draw="k-top" data-source="totals" data-row="0" data-field="top_views">—</b>.</p>
+<p class="fq-sub">NIL Sheet, the free daily NIL brief: <a href="https://nilsheet.github.io" target="_blank" rel="noopener">nilsheet.github.io</a></p>
+</header>
+
+<section class="fq-kpis" id="totals" aria-label="Totals">
+<div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-by" data-draw="by-fq"></div></div>
+<div class="fq-card" id="kpi-li-followers"><p class="fq-sub">Randy's followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
+<div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
+<div class="fq-card" id="kpi-posts"><p class="fq-sub">Posts, last 7 days</p><div class="fq-big" data-draw="k-posts" data-source="totals" data-row="0" data-field="posts">—</div><div class="fq-by" data-draw="by-posts"></div></div>
+<div class="fq-card" id="kpi-eng"><p class="fq-sub">Likes, comments, shares, saves</p><div class="fq-big" data-draw="k-eng" data-source="totals" data-row="0" data-field="engagements">—</div><div class="fq-by" data-draw="by-eng"></div></div>
+<div class="fq-card" id="kpi-er"><p class="fq-sub">Engagement rate</p><div class="fq-big"><span data-draw="k-er" data-source="totals" data-row="0" data-field="engagement_rate">—</span>%</div><div class="fq-by" data-draw="by-er"></div></div>
+</section>
+
+<section class="fq-two">
+<div class="fq-card" id="chart-views" data-embeddable data-source="daily"><h2>Views by day</h2>
+<p class="fq-sub">Facebook reports each day's total the next day. Faded sites have no views to show yet.</p>
+<div class="fq-legend" data-draw="lg-views"></div>
+<div class="fq-chart" data-draw="chart-views"></div></div>
+<div class="fq-card" id="chart-views-fq" data-embeddable data-source="daily"><h2>Views by day, without Randy's LinkedIn</h2>
+<p class="fq-sub">Every FanQuake account, plus the FanQuake posts on Randy's own X, TikTok and Instagram.</p>
+<div class="fq-legend" data-draw="lg-views-fq"></div>
+<div class="fq-chart" data-draw="chart-views-fq"></div></div>
+<div class="fq-card" style="grid-column:1/-1" id="chart-followers" data-embeddable data-source="daily"><h2>New followers by day</h2>
+<p class="fq-sub">Faded sites haven't gained or reported daily followers yet.</p>
+<div class="fq-legend" data-draw="lg-followers"></div>
+<div class="fq-chart" data-draw="chart-followers"></div></div>
+</section>
+
+<section id="by-site"><h2>Each site, last 7 days</h2>
+<div class="fq-cards" data-draw="cards"></div></section>
+
+<section class="fq-card" id="nil-sheet" data-embeddable><h2>NIL Sheet on Randy's LinkedIn, every issue</h2>
+<p class="fq-sub">Updated as of <span data-draw="nil-updated" data-source="accounts" data-where="id=li_me" data-field="updated">—</span>. Starts with the first issue posted there.</p>
+<p class="fq-lead"><b data-draw="n-issues" data-source="niltotals" data-row="0" data-field="issues">—</b> issues have <b data-draw="n-views" data-source="niltotals" data-row="0" data-field="views">—</b> views, an average of <b data-draw="n-avg" data-source="niltotals" data-row="0" data-field="average">—</b> each. The best is <b data-draw="n-best" data-source="niltotals" data-row="0" data-field="best">—</b> with <b data-draw="n-bestv" data-source="niltotals" data-row="0" data-field="best_views">—</b>.</p>
+<div class="fq-stats fq-wide">
+<div><span>Likes</span><b data-draw="n-likes" data-source="niltotals" data-row="0" data-field="likes">—</b></div>
+<div><span>Comments</span><b data-draw="n-comments" data-source="niltotals" data-row="0" data-field="comments">—</b></div>
+<div><span>Reposts</span><b data-draw="n-shares" data-source="niltotals" data-row="0" data-field="shares">—</b></div>
+<div><span>Clicks to the site</span><b data-draw="n-clicks" data-source="niltotals" data-row="0" data-field="link_clicks">—</b></div>
+<div><span>Eng. rate %</span><b data-draw="n-er" data-source="niltotals" data-row="0" data-field="engagement_rate">—</b></div>
+</div>
+<div class="fq-chart" data-draw="nil-chart" data-source="niltable"></div>
+<div class="fq-scroll"><table data-source="niltable" data-row-key="post_id"><thead><tr>
+<th data-field="title"><button data-nsort="title">Issue</button></th><th data-field="posted_at"><button data-nsort="posted_at">Posted</button></th><th data-field="views"><button data-nsort="views">Views</button></th><th data-field="new_views"><button data-nsort="new_views">New</button></th><th data-field="viewers"><button data-nsort="viewers">People reached</button></th><th data-field="out_of_network_pct"><button data-nsort="out_of_network_pct">Outside his network %</button></th><th data-field="likes"><button data-nsort="likes">Likes</button></th><th data-field="comments"><button data-nsort="comments">Comments</button></th><th data-field="shares"><button data-nsort="shares">Reposts</button></th><th data-field="link_clicks"><button data-nsort="link_clicks">Site clicks</button></th><th data-field="follows"><button data-nsort="follows">Followers gained</button></th><th data-field="engagement_rate"><button data-nsort="engagement_rate">Eng. rate %</button></th>
+</tr></thead><tbody data-draw="nil-rows"></tbody></table></div>
+</section>
+
+<section class="fq-card" id="posts">
+<div class="fq-row"><div><h2>Every post</h2><p class="fq-sub">Click a column to sort. "New" is views since the last check. Engagement rate is likes, comments, shares and saves divided by views, left blank when a site counts more of those than views.</p></div>
+<select class="dash-select" id="fq-filter" aria-label="Show posts from"><option value="">All sites</option><option value="fb">FQ Facebook</option><option value="ig">FQ Instagram</option><option value="li_page">FQ LinkedIn</option><option value="x">FQ X</option><option value="tiktok">FQ TikTok</option><option value="bluesky">FQ Bluesky</option><option value="threads">FQ Threads</option><option value="li_me">Randy's LinkedIn</option><option value="x_me">Randy's X</option><option value="tt_me">Randy's TikTok</option><option value="ig_me">Randy's Instagram</option></select></div>
+<div class="fq-scroll"><table data-source="posttable" data-row-key="post_id"><thead><tr>
+<th data-field="title"><button data-sort="title">Post</button></th><th class="l" data-field="site"><button data-sort="site">Site</button></th><th data-field="posted_at"><button data-sort="posted_at">Posted</button></th><th data-field="views" aria-sort="descending"><button data-sort="views">Views</button></th><th data-field="new_views"><button data-sort="new_views">New</button></th><th data-field="likes"><button data-sort="likes">Likes</button></th><th data-field="comments"><button data-sort="comments">Comments</button></th><th data-field="shares"><button data-sort="shares">Shares</button></th><th data-field="saves"><button data-sort="saves">Saves</button></th><th data-field="engagement_rate"><button data-sort="engagement_rate">Eng. rate %</button></th>
+</tr></thead><tbody data-draw="post-rows"></tbody></table></div>
+</section>
+
+<section class="fq-card" id="video"><h2>Video performance</h2>
+<p class="fq-sub">Hook rate is the share of views that lasted at least 3 seconds. Instagram doesn't report it here.</p>
+<div class="fq-scroll"><table data-source="videotable" data-row-key="post_id"><thead><tr><th data-field="title">Video</th><th class="l" data-field="site">Site</th><th data-field="views">Views</th><th data-field="viewers">People</th><th data-field="avg_watch_seconds">Avg. watch, sec</th><th data-field="watch_minutes">Total watch, min</th><th data-field="hook_rate">Hook rate %</th></tr></thead><tbody data-draw="video-rows"></tbody></table></div></section>
+
+<section class="fq-card" id="comments"><h2>Comments on FanQuake accounts</h2>
+<div data-draw="comments" data-source="comments"></div></section>
+</div>
+
+</main>
+<script src="d3.min.js"></script><script>
+const dash=(()=>{const files=['posts','accounts','daily','comments'],raw={},calcs={},draws={},memo={};let state='loading';
+const clean=r=>{const o={};for(const k in r){const v=r[k];o[k]=v===''?null:(/^-?\d+(\.\d+)?$/.test(v)?+v:v);if((k==='account'||k==='note')&&/^Your /.test(v))o[k]="Randy's "+v.slice(5);if(k==='note'&&/Claude browser/.test(v))o[k]='Not tracked yet.';}return o;};
+const get=n=>{if(n in memo)return memo[n];return memo[n]=calcs[n]?calcs[n].fn(...calcs[n].inputs.map(get)):raw[n];};
+const run=n=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{try{draws[n](el);}catch(e){console.error(n,e);}});
+const all=()=>Object.keys(draws).forEach(run);
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,150);});
+const load=()=>Promise.all(files.map(f=>fetch(f+'.csv?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.text();}).then(x=>{raw[f]=d3.csvParse(x,clean);}))).then(()=>{for(const k in memo)delete memo[k];state='ok';},e=>{console.error(e);if(state!=='ok')state='error';}).then(all);
+addEventListener('DOMContentLoaded',load);setInterval(load,600000);
+return {colors:['#3b6fd4','#d9775f','#2f9e77','#c9973a','#8a63d2','#4a9ec9','#cf5f97','#6b8e3d'],
+data:n=>state==='ok'?{status:'ok',data:get(n)}:{status:state,data:null},
+calc:(n,o)=>{calcs[n]=o;},draw:(n,f)=>{if(f)draws[n]=f;if(state!=='loading')run(n);}};})();
+
+const num=v=>v===null||v===undefined||v===''?null:+v;
+const WEEK=7;
+const NAMES={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+window.fqNum=num;
+const ORDER=['fb','ig','li_page','x','tiktok','bluesky','threads','x_me','tt_me','ig_me','li_me'];
+const PAL=[...new Set([...dash.colors,'#7f8c9b','#b48ae0','#c7b23c','#4fb7c9','#a0522d','#9bbf5a'])];
+const COL={fb:PAL[0],ig:PAL[1],li_me:PAL[2],tt_me:PAL[3],x_me:PAL[4],li_page:PAL[5],x:PAL[6],tiktok:PAL[7],bluesky:PAL[8],threads:PAL[9],ig_me:PAL[10]};
+const NOLI=ORDER.filter(k=>k!=='li_me');
+
+dash.calc('posttable',{title:'Posts with rates',description:'Each post with new views since the last check and its engagement rate, for posts from the 7 days ending on the newest day tracked.',inputs:['posts','daily'],fn:(posts,daily)=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v;
+ const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+ const last=daily.map(d=>d.date).sort().pop();
+ const from=new Date(Date.parse(last+'T00:00:00Z')-6*864e5).toISOString().slice(0,10);
+ return posts.filter(p=>p.posted_at.slice(0,10)>=from).map(p=>{const v=n(p.views),e=['likes','comments','shares','saves'].reduce((s,k)=>s+(n(p[k])||0),0);
+ return {post_id:p.post_id,account:p.account,site:names[p.account]||p.account,title:p.title,type:p.type,posted_at:p.posted_at,url:p.url,views:v,new_views:n(p.views_prior)===null||v===null?null:v-n(p.views_prior),likes:n(p.likes),comments:n(p.comments),shares:n(p.shares),saves:n(p.saves),engagements:e,engagement_rate:v&&e<=v?Math.round(e/v*1000)/10:null};});}});
+
+dash.calc('videotable',{title:'Video watch figures',description:'Watch time and the share of views lasting 3 seconds or more, for each video.',inputs:['posts'],fn:(posts)=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v;const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+ return posts.filter(p=>n(p.watch_minutes)!==null).map(p=>({post_id:p.post_id,title:p.title,site:names[p.account]||p.account,url:p.url,views:n(p.views),viewers:n(p.viewers),avg_watch_seconds:n(p.avg_watch_seconds),watch_minutes:n(p.watch_minutes),hook_rate:n(p.views_3s)===null||!n(p.views)?null:Math.round(n(p.views_3s)/n(p.views)*1000)/10})).sort((a,b)=>b.views-a.views);}});
+
+dash.calc('sites',{title:'Each site, last 7 days',description:'Follower counts per account, with totals of its posts from the last 7 days.',inputs:['accounts','posttable'],fn:(accounts,posttable)=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v;
+ return accounts.map(a=>{const p=(posttable||[]).filter(x=>x.account===a.id),s=k=>p.reduce((t,x)=>t+(x[k]||0),0),v=s('views'),e=s('engagements');
+ return {id:a.id,account:a.account,handle:a.handle,url:a.url,note:a.note,followers:n(a.followers),since_check:n(a.followers_prior)===null||n(a.followers)===null?null:n(a.followers)-n(a.followers_prior),new_followers_7d:n(a.new_followers_7d),posts:p.length,views:v,likes:s('likes'),comments:s('comments'),shares:s('shares'),saves:s('saves'),engagements:e,engagement_rate:v&&e<=v?Math.round(e/v*1000)/10:null,beyond_followers_pct:n(a.beyond_followers_pct),beyond_window:a.beyond_window,page_visits_7d:n(a.page_visits_7d)};});}});
+
+dash.calc('totals',{title:'Totals, last 7 days',description:'Sums across every account.',inputs:['sites','posttable'],fn:(sites,posttable)=>{
+ const s=(r,k)=>r.reduce((t,x)=>t+(x[k]||0),0),p=posttable||[],a=sites||[];if(!a.length)return [];
+ const v=s(p,'views'),e=s(p,'engagements'),t=[...p].sort((x,y)=>(y.views||0)-(x.views||0))[0]||{};
+ return [{fq_followers:s(a.filter(x=>!/_me$/.test(x.id)),'followers'),my_followers:s(a.filter(x=>/_me$/.test(x.id)),'followers'),new_followers:s(a,'new_followers_7d'),posts:p.length,views:v,engagements:e,engagement_rate:v?Math.round(e/v*1000)/10:null,top_post:t.title?t.title+' on '+t.site:'',top_views:t.views}];}});
+
+const fmt=v=>v===null||v===undefined?'—':typeof v==='number'?d3.format(',')(v):v;
+const tot=k=>el=>{const t=dash.data('totals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k])||'—':'—';};
+Object.entries({'k-views':'views','top-post':'top_post','k-top':'top_views','k-fq':'fq_followers','k-me':'my_followers','k-new':'new_followers','k-posts':'posts','k-eng':'engagements','k-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,tot(k)));
+dash.draw('updated',el=>{const a=dash.data('accounts');el.textContent=a.status==='ok'&&a.data[0]?a.data[0].updated:'—';});
+
+function bars(el,field,label,keys){
+ el.replaceChildren();const g=dash.data('daily');
+ if(g.status!=='ok'){el.textContent=g.status==='error'?"This chart's data didn't load.":'—';return;}
+ const col=COL;
+ const last=d3.max(g.data,d=>d.date),days=[...new Set(g.data.map(d=>d.date))].sort().slice(-14);
+ const rows=days.map(d=>{const o={date:d};keys.forEach(k=>{const r=g.data.find(x=>x.date===d&&x.account===k);o[k]=r?num(r[field]):null;});return o;});
+ const W=el.clientWidth||320,H=230,m={t:10,r:6,b:24,l:44};
+ const x=d3.scaleBand(days,[m.l,W-m.r]).padding(.25),y=d3.scaleLinear([0,d3.max(rows,r=>d3.sum(keys,k=>r[k]||0))||1],[H-m.b,m.t]).nice(4);
+ const f=d3.utcFormat('%b %-d'),dt=d=>new Date(d+'T00:00:00Z');
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label+' by day, stacked by site');
+ svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data(y.ticks(4).filter(Number.isInteger)).join('text').attr('x',m.l-6).attr('y',d=>y(d)+4).attr('text-anchor','end').text(d3.format(','));
+ const step=Math.ceil(days.length/Math.max(1,Math.floor((W-m.l)/52)));
+ svg.append('g').selectAll('text').data(days.filter((d,i)=>(days.length-1-i)%step===0)).join('text').attr('x',d=>x(d)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').text(d=>f(dt(d)));
+ rows.forEach(r=>{let b=0;keys.forEach(k=>{if(!r[k])return;svg.append('rect').attr('x',x(r.date)).attr('width',x.bandwidth()).attr('y',y(b+r[k])).attr('height',y(b)-y(b+r[k])).style('fill',col[k]);b+=r[k];});});
+ const tip=d3.select(el).append('div').attr('class','fq-tip').style('display','none');
+ svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r.date)-x.step()*.125).attr('width',x.step()).attr('y',0).attr('height',H-m.b).style('fill','transparent')
+ .on('pointerenter pointerdown',(e,r)=>{tip.style('display','block').text('');tip.append('div').style('font-weight','600').text(f(dt(r.date)));keys.forEach(k=>{if(r[k]===null&&k!=='fb')return;tip.append('div').text(NAMES[k]+': '+(r[k]===null?'not reported yet':d3.format(',')(r[k])));});
+ const w=tip.node().offsetWidth;tip.style('top','6px').style('left',Math.max(0,Math.min(W-w,x(r.date)+x.bandwidth()/2-w/2))+'px');}).on('pointerleave',()=>tip.style('display','none'));
+}
+const legend=(field,keys)=>el=>{el.replaceChildren();const g=dash.data('daily'),rows=g.status==='ok'?g.data:[];
+ keys.forEach(k=>{const on=rows.some(r=>r.account===k&&num(r[field])>0),s=d3.select(el).append('span').attr('class',on?null:'fq-off');s.append('i').attr('class','fq-dot').style('background',COL[k]);s.append('span').text(NAMES[k]+(k==='li_me'&&field==='views'?', all posts':''));});};
+dash.draw('lg-views',legend('views',ORDER));dash.draw('lg-views-fq',legend('views',NOLI));dash.draw('lg-followers',legend('new_followers',ORDER));
+const by=(field,want,suf='',pre='')=>el=>{el.replaceChildren();const g=dash.data('sites');if(g.status!=='ok')return;
+ ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const v=a[field],d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);const b=d.append('b');if(pre&&v>0)b.append('i').style('font-style','normal').text(pre);b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',field).text(fmt(v));if(suf&&v!==null)b.append('i').style('font-style','normal').text(suf);});};
+const mine=a=>/_me$/.test(a.id);
+dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
+dash.draw('chart-views',el=>bars(el,'views','Views',ORDER));
+dash.draw('chart-views-fq',el=>bars(el,'views',"Views without Randy's LinkedIn",NOLI));
+dash.draw('chart-followers',el=>bars(el,'new_followers','New followers',ORDER));
+
+const link=(sel,url,text)=>/^https?:\/\//.test(url||'')?sel.append('a').attr('href',url).attr('target','_blank').attr('rel','noopener').text(text):sel.append('span').text(text);
+dash.draw('cards',el=>{
+ const s=dash.data('sites');el.replaceChildren();if(s.status!=='ok'){el.textContent=s.status==='error'?"The site data didn't load.":'—';return;}
+ s.data.forEach(a=>{const c=d3.select(el).append('div').attr('class','fq-card').attr('id','site-'+a.id);
+ const mark=(q,k)=>q.attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',k);
+ const h=c.append('div').attr('class','fq-chead');const l=h.append('div');l.append('div').style('font-weight','600').text(a.account);link(l.append('div').attr('class','fq-sub'),a.url,a.handle);
+ const r=h.append('div').style('text-align','right');mark(r.append('div').attr('class','fq-big'),'followers').text(fmt(a.followers));r.append('div').attr('class','fq-sub').text('followers');
+ const g=c.append('div').attr('class','fq-stats');
+ const st=(k,n,suf='',pre='')=>{if(a[k]===null||a[k]===undefined)return;const d=g.append('div');d.append('span').text(n);const b=d.append('b');if(pre&&a[k]>0){b.append('i').style('font-style','normal').text(pre);b.attr('class','fq-up');}else if(pre&&a[k]<0)b.attr('class','fq-down');mark(b.append('i').style('font-style','normal'),k).text(fmt(a[k]));if(suf)b.append('i').style('font-style','normal').text(suf);};
+ st('new_followers_7d','New, 7 days','','+');st('since_check','Since last check','','+');
+ if(a.followers!==null||a.posts)st('posts','Posts');
+ if(a.posts){st('views','Views');st('likes','Likes');st('comments','Comments');st('shares','Shares');st('saves','Saves');st('engagement_rate','Eng. rate','%');}
+ st('page_visits_7d','Page visits');st('beyond_followers_pct','Views from non-followers'+(a.beyond_window?', '+a.beyond_window:''),'%');
+ if(a.id==='li_me'){const n=dash.data('niltotals'),t=n.status==='ok'&&n.data?n.data[0]:null;if(t){
+ c.append('div').style('font-weight','600').style('margin-top','14px').style('padding-top','12px').style('border-top','1px solid var(--color-border-line)').text('All NIL Sheet issues since Nov 30');
+ const w=c.append('div').attr('class','fq-stats');
+ [['views','Views'],['issues','Issues'],['average','Avg. per issue'],['likes','Likes'],['comments','Comments'],['shares','Reposts'],['link_clicks','Site clicks'],['engagement_rate','Eng. rate %'],['best_views','Best issue, views']].forEach(([k,l])=>{const d=w.append('div');d.append('span').text(l);d.append('b').attr('data-source','niltotals').attr('data-row','0').attr('data-field',k).text(fmt(t[k]));});
+ c.append('p').attr('class','fq-sub').style('margin-top','10px').append('a').attr('href','#nil-sheet').text('See every issue');}}
+ if(a.note)c.append('p').attr('class','fq-sub').style('margin-top','10px').text(a.note.replace(/^Your /,"Randy's "));});});
+
+let sort={k:'views',d:-1};const day=s=>d3.utcFormat('%b %-d')(new Date(s.slice(0,10)+'T00:00:00Z'));
+const td=(tr,v,l)=>tr.append('td').attr('class',l?'l':null).text(fmt(v));
+dash.draw('post-rows',el=>{el.replaceChildren();const g=dash.data('posttable');if(g.status!=='ok')return;
+ const pick=[...document.querySelectorAll('#fq-filter')].map(e=>e.value)[0]||'';
+ const rows=g.data.filter(p=>!pick||p.account===pick).sort((a,b)=>{const x=a[sort.k],y=b[sort.k];if(x===null)return 1;if(y===null)return -1;return sort.d*(d3.ascending(x,y));});
+ if(!rows.length){d3.select(el).append('tr').append('td').attr('colspan',10).text('No posts from this site in the last 7 days.');return;}
+ rows.forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);td(tr,day(p.posted_at));['views','new_views','likes','comments','shares','saves','engagement_rate'].forEach(k=>td(tr,p[k]));});});
+document.querySelectorAll('#fq-filter').forEach(e=>e.addEventListener('change',()=>dash.draw('post-rows')));
+document.querySelectorAll('.fq [data-sort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sort;sort={k,d:sort.k===k?-sort.d:(k==='title'||k==='site'?1:-1)};
+ document.querySelectorAll('.fq [data-sort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',sort.d<0?'descending':'ascending');dash.draw('post-rows');}));
+dash.draw('video-rows',el=>{el.replaceChildren();const g=dash.data('videotable');if(g.status!=='ok')return;g.data.forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);['views','viewers','avg_watch_seconds','watch_minutes','hook_rate'].forEach(k=>td(tr,p[k]));});});
+dash.draw('comments',el=>{el.replaceChildren();const g=dash.data('comments');if(g.status!=='ok'){el.textContent=g.status==='error'?"The comments didn't load.":'—';return;}
+ if(!g.data.length){el.textContent='No comments yet.';return;}
+ [...g.data].sort((a,b)=>d3.descending(a.commented_at,b.commented_at)).slice(0,15).forEach(c=>{const d=d3.select(el).append('div').attr('class','fq-comment');d.append('div').text(c.comment);const s=d.append('div').attr('class','fq-sub');s.append('span').text(c.account+' · '+day(c.commented_at)+' · ');link(s,c.url,c.post);});});
+dash.calc('niltable',{title:'NIL Sheet issues on LinkedIn',description:'Every NIL Sheet post on LinkedIn, with new views since the last check and its engagement rate.',inputs:['posts'],fn:(posts)=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v;
+ return posts.filter(p=>p.account==='li_me'&&/^NIL Sheet #/.test(p.title)).map(p=>{const v=n(p.views),e=(n(p.likes)||0)+(n(p.comments)||0)+(n(p.shares)||0);
+ return {post_id:p.post_id,issue:+p.title.split('#')[1],title:p.title,headline:p.headline,posted_at:p.posted_at,url:p.url,views:v,new_views:n(p.views_prior)===null||v===null?null:v-n(p.views_prior),viewers:n(p.viewers),out_of_network_pct:n(p.out_of_network_pct),likes:n(p.likes),comments:n(p.comments),shares:n(p.shares),link_clicks:n(p.link_clicks),follows:n(p.follows),engagement_rate:v?Math.round(e/v*1000)/10:null};}).sort((a,b)=>a.issue-b.issue);}});
+dash.calc('niltotals',{title:'NIL Sheet totals on LinkedIn',description:'Sums across every NIL Sheet post on LinkedIn.',inputs:['niltable'],fn:(niltable)=>{
+ const r=niltable||[];if(!r.length)return [];const s=k=>r.reduce((t,x)=>t+(x[k]||0),0),b=[...r].sort((x,y)=>(y.views||0)-(x.views||0))[0],v=s('views');
+ return [{issues:r.length,views:v,average:Math.round(v/r.length),best:b.title.replace('NIL Sheet ',''),best_views:b.views,likes:s('likes'),comments:s('comments'),shares:s('shares'),link_clicks:s('link_clicks'),engagement_rate:v?Math.round((s('likes')+s('comments')+s('shares'))/v*1000)/10:null}];}});
+Object.entries({'n-issues':'issues','n-views':'views','n-avg':'average','n-best':'best','n-bestv':'best_views','n-likes':'likes','n-comments':'comments','n-shares':'shares','n-clicks':'link_clicks','n-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,el=>{const t=dash.data('niltotals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
+dash.draw('nil-updated',el=>{const a=dash.data('accounts');const r=a.status==='ok'?a.data.find(x=>x.id==='li_me'):null;el.textContent=r?r.updated:'—';});
+dash.draw('nil-chart',el=>{el.replaceChildren();const g=dash.data('niltable');if(g.status!=='ok'){el.textContent=g.status==='error'?"This chart's data didn't load.":'—';return;}
+ const R=g.data,W=el.clientWidth||320,H=230,m={t:10,r:4,b:24,l:44};
+ const x=d3.scaleBand(R.map(r=>r.issue),[m.l,W-m.r]).padding(.2),y=d3.scaleLinear([0,d3.max(R,r=>r.views)||1],[H-m.b,m.t]).nice(4);
+ const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','LinkedIn views for each NIL Sheet issue');
+ svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x',m.l-6).attr('y',d=>y(d)+4).attr('text-anchor','end').text(d3.format(','));
+ const step=Math.max(1,Math.ceil(R.length/Math.max(1,Math.floor((W-m.l)/40))));
+ svg.append('g').selectAll('text').data(R.filter((r,i)=>(R.length-1-i)%step===0)).join('text').attr('x',r=>x(r.issue)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').text(r=>'#'+r.issue);
+ svg.append('g').selectAll('rect').data(R).join('rect').attr('x',r=>x(r.issue)).attr('width',x.bandwidth()).attr('y',r=>y(r.views||0)).attr('height',r=>y(0)-y(r.views||0)).style('fill',dash.colors[2]);
+ const tip=d3.select(el).append('div').attr('class','fq-tip').style('display','none');
+ svg.append('g').selectAll('rect').data(R).join('rect').attr('x',r=>x(r.issue)-x.step()*.1).attr('width',x.step()).attr('y',0).attr('height',H-m.b).style('fill','transparent')
+ .on('pointerenter pointerdown',(e,r)=>{tip.style('display','block').text('');tip.append('div').style('font-weight','600').text('#'+r.issue+' · '+day(r.posted_at)+' · '+fmt(r.views)+' views');tip.append('div').text(r.headline||'');const w=tip.node().offsetWidth;tip.style('top','6px').style('left',Math.max(0,Math.min(W-w,x(r.issue)+x.bandwidth()/2-w/2))+'px');}).on('pointerleave',()=>tip.style('display','none'));});
+let nsort={k:'posted_at',d:-1};
+dash.draw('nil-rows',el=>{el.replaceChildren();const g=dash.data('niltable');if(g.status!=='ok')return;const k=nsort.k==='title'?'issue':nsort.k;
+ [...g.data].sort((a,b)=>{if(a[k]===null)return 1;if(b[k]===null)return -1;return nsort.d*d3.ascending(a[k],b[k]);}).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);const c=tr.append('td');link(c,p.url,p.title);if(p.headline)c.append('div').attr('class','fq-sub').text(p.headline);td(tr,day(p.posted_at));['views','new_views','viewers','out_of_network_pct','likes','comments','shares','link_clicks','follows','engagement_rate'].forEach(f=>td(tr,p[f]));});});
+document.querySelectorAll('.fq [data-nsort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.nsort;nsort={k,d:nsort.k===k?-nsort.d:-1};document.querySelectorAll('.fq [data-nsort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',nsort.d<0?'descending':'ascending');dash.draw('nil-rows');}));
+</script></body></html>
