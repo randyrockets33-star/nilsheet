@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>FanQuake social tracker</title><style>
+<title>FanQuake Social Media Tracker</title><style>
 
 .fq{display:grid;gap:var(--cds-gap-xl);font-variant-numeric:tabular-nums}
 .fq h1{font-size:var(--cds-font-size-title);font-weight:600;margin:0}
@@ -51,7 +51,7 @@
 </style></head><body><main>
 <div class="fq">
 <header>
-<h1 id="title">FanQuake social tracker</h1>
+<h1 id="title">FanQuake Social Media Tracker</h1>
 <p class="fq-sub">Updated as of <span data-draw="updated" data-source="accounts" data-field="updated">—</span></p>
 <p class="fq-lead">Posts from the last 7 days have <b data-draw="k-views" data-source="totals" data-row="0" data-field="views">—</b> views. The most-viewed is <b data-draw="top-post" data-source="totals" data-row="0" data-field="top_post">—</b> with <b data-draw="k-top" data-source="totals" data-row="0" data-field="top_views">—</b>.</p>
 <p class="fq-sub">NIL Sheet, the free daily NIL brief: <a href="https://nilsheet.github.io" target="_blank" rel="noopener">nilsheet.github.io</a></p>
@@ -108,7 +108,8 @@
 <select class="dash-select" id="fq-filter" aria-label="Show posts from"><option value="">All sites</option><option value="fb">FQ Facebook</option><option value="ig">FQ Instagram</option><option value="li_page">FQ LinkedIn</option><option value="x">FQ X</option><option value="tiktok">FQ TikTok</option><option value="bluesky">FQ Bluesky</option><option value="threads">FQ Threads</option><option value="li_me">Randy's LinkedIn</option><option value="x_me">Randy's X</option><option value="tt_me">Randy's TikTok</option><option value="ig_me">Randy's Instagram</option></select></div>
 <div class="fq-scroll"><table data-source="posttable" data-row-key="post_id"><thead><tr>
 <th data-field="title"><button data-sort="title">Post</button></th><th class="l" data-field="site"><button data-sort="site">Site</button></th><th data-field="posted_at"><button data-sort="posted_at">Posted</button></th><th data-field="views" aria-sort="descending"><button data-sort="views">Views</button></th><th data-field="new_views"><button data-sort="new_views">New</button></th><th data-field="likes"><button data-sort="likes">Likes</button></th><th data-field="comments"><button data-sort="comments">Comments</button></th><th data-field="shares"><button data-sort="shares">Shares</button></th><th data-field="saves"><button data-sort="saves">Saves</button></th><th data-field="engagement_rate"><button data-sort="engagement_rate">Eng. rate %</button></th>
-</tr></thead><tbody data-draw="post-rows"></tbody></table></div>
+</tr></thead><tbody id="post-body" data-draw="post-rows"></tbody></table></div>
+<button type="button" class="fq-more" id="post-more" aria-controls="post-body" aria-expanded="false" hidden></button>
 </section>
 
 <section class="fq-card" id="video"><h2>Video performance</h2>
@@ -233,11 +234,14 @@ dash.draw('cards',el=>{
 
 let sort={k:'views',d:-1};const day=s=>d3.utcFormat('%b %-d')(new Date(s.slice(0,10)+'T00:00:00Z'));
 const td=(tr,v,l)=>tr.append('td').attr('class',l?'l':null).text(fmt(v));
-dash.draw('post-rows',el=>{el.replaceChildren();const g=dash.data('posttable');if(g.status!=='ok')return;
+let postAll=false;
+dash.draw('post-rows',el=>{el.replaceChildren();const g=dash.data('posttable'),more=document.getElementById('post-more');more.hidden=true;if(g.status!=='ok')return;
  const pick=[...document.querySelectorAll('#fq-filter')].map(e=>e.value)[0]||'';
  const rows=g.data.filter(p=>!pick||p.account===pick).sort((a,b)=>{const x=a[sort.k],y=b[sort.k];if(x===null)return 1;if(y===null)return -1;return sort.d*(d3.ascending(x,y));});
  if(!rows.length){d3.select(el).append('tr').append('td').attr('colspan',10).text('No posts from this site in the last 7 days.');return;}
- rows.forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);td(tr,day(p.posted_at));['views','new_views','likes','comments','shares','saves','engagement_rate'].forEach(k=>td(tr,p[k]));});});
+ more.hidden=rows.length<=3;more.textContent=postAll?'Show fewer posts':'Show all '+rows.length+' posts';more.setAttribute('aria-expanded',postAll);
+ rows.slice(0,postAll?undefined:3).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);td(tr,day(p.posted_at));['views','new_views','likes','comments','shares','saves','engagement_rate'].forEach(k=>td(tr,p[k]));});});
+document.getElementById('post-more').addEventListener('click',()=>{postAll=!postAll;dash.draw('post-rows');if(!postAll)document.getElementById('post-more').scrollIntoView({block:'center'});});
 document.querySelectorAll('#fq-filter').forEach(e=>e.addEventListener('change',()=>dash.draw('post-rows')));
 document.querySelectorAll('.fq [data-sort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sort;sort={k,d:sort.k===k?-sort.d:(k==='title'||k==='site'?1:-1)};
  document.querySelectorAll('.fq [data-sort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',sort.d<0?'descending':'ascending');dash.draw('post-rows');}));
