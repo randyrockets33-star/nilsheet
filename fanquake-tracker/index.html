@@ -36,6 +36,7 @@
 .fq th button{all:unset;cursor:pointer}.fq th button:hover{text-decoration:underline}.fq th button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq th[aria-sort] button{color:var(--color-fg);font-weight:600}
 .fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.fq-more{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--cds-border);border-radius:var(--cds-radius);cursor:pointer}.fq-more[hidden]{display:none}.fq-more:hover{background:var(--color-border-line)}.fq-more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
 :root{--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-gap-xs:4px;--cds-gap-sm:10px;--cds-gap-md:18px;--cds-gap-xl:28px;--cds-pad-lg:20px;--cds-radius:10px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --bg:#f8f8f7;--color-panel:#fff;--cds-surface-popover:#fff;--color-border-line:#e4e3df;--cds-border:#d5d4cf;--cds-chart-grid:#ebeae6;--color-fg:#141413;--color-fg-muted:#66655f;--cds-text-secondary:#66655f;--color-ok:#1d7a43;--color-bad:#b3372f;--cds-shadow-popover:0 4px 16px #0002;color-scheme:light}
@@ -93,7 +94,8 @@
 <div class="fq-chart" data-draw="nil-chart" data-source="niltable"></div>
 <div class="fq-scroll"><table data-source="niltable" data-row-key="post_id"><thead><tr>
 <th data-field="title"><button data-nsort="title">Issue</button></th><th data-field="posted_at"><button data-nsort="posted_at">Posted</button></th><th data-field="views"><button data-nsort="views">Views</button></th><th data-field="new_views"><button data-nsort="new_views">New</button></th><th data-field="viewers"><button data-nsort="viewers">People reached</button></th><th data-field="out_of_network_pct"><button data-nsort="out_of_network_pct">Outside his network %</button></th><th data-field="likes"><button data-nsort="likes">Likes</button></th><th data-field="comments"><button data-nsort="comments">Comments</button></th><th data-field="shares"><button data-nsort="shares">Reposts</button></th><th data-field="link_clicks"><button data-nsort="link_clicks">Site clicks</button></th><th data-field="follows"><button data-nsort="follows">Followers gained</button></th><th data-field="engagement_rate"><button data-nsort="engagement_rate">Eng. rate %</button></th>
-</tr></thead><tbody data-draw="nil-rows"></tbody></table></div>
+</tr></thead><tbody id="nil-body" data-draw="nil-rows"></tbody></table></div>
+<button type="button" class="fq-more" id="nil-more" aria-controls="nil-body" aria-expanded="false" hidden></button>
 </section>
 
 <section class="fq-card" id="posts">
@@ -248,8 +250,10 @@ dash.draw('nil-chart',el=>{el.replaceChildren();const g=dash.data('niltable');if
  const tip=d3.select(el).append('div').attr('class','fq-tip').style('display','none');
  svg.append('g').selectAll('rect').data(R).join('rect').attr('x',r=>x(r.issue)-x.step()*.1).attr('width',x.step()).attr('y',0).attr('height',H-m.b).style('fill','transparent')
  .on('pointerenter pointerdown',(e,r)=>{tip.style('display','block').text('');tip.append('div').style('font-weight','600').text('#'+r.issue+' · '+day(r.posted_at)+' · '+fmt(r.views)+' views');tip.append('div').text(r.headline||'');const w=tip.node().offsetWidth;tip.style('top','6px').style('left',Math.max(0,Math.min(W-w,x(r.issue)+x.bandwidth()/2-w/2))+'px');}).on('pointerleave',()=>tip.style('display','none'));});
-let nsort={k:'posted_at',d:-1};
-dash.draw('nil-rows',el=>{el.replaceChildren();const g=dash.data('niltable');if(g.status!=='ok')return;const k=nsort.k==='title'?'issue':nsort.k;
- [...g.data].sort((a,b)=>{if(a[k]===null)return 1;if(b[k]===null)return -1;return nsort.d*d3.ascending(a[k],b[k]);}).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);const c=tr.append('td');link(c,p.url,p.title);if(p.headline)c.append('div').attr('class','fq-sub').text(p.headline);td(tr,day(p.posted_at));['views','new_views','viewers','out_of_network_pct','likes','comments','shares','link_clicks','follows','engagement_rate'].forEach(f=>td(tr,p[f]));});});
+let nsort={k:'posted_at',d:-1},nilAll=false;const NILTOP=3;
+dash.draw('nil-rows',el=>{el.replaceChildren();const g=dash.data('niltable'),more=document.getElementById('nil-more');more.hidden=g.status!=='ok'||g.data.length<=NILTOP;if(g.status!=='ok')return;more.textContent=nilAll?'Show fewer issues':'Show all '+g.data.length+' issues';more.setAttribute('aria-expanded',nilAll);const k=nsort.k==='title'?'issue':nsort.k;
+ [...g.data].sort((a,b)=>{if(a[k]===null)return 1;if(b[k]===null)return -1;return nsort.d*d3.ascending(a[k],b[k]);}).slice(0,nilAll?undefined:NILTOP).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);const c=tr.append('td');link(c,p.url,p.title);if(p.headline)c.append('div').attr('class','fq-sub').text(p.headline);td(tr,day(p.posted_at));['views','new_views','viewers','out_of_network_pct','likes','comments','shares','link_clicks','follows','engagement_rate'].forEach(f=>td(tr,p[f]));});});
+document.getElementById('nil-more').addEventListener('click',()=>{nilAll=!nilAll;dash.draw('nil-rows');if(!nilAll)document.getElementById('nil-more').scrollIntoView({block:'center'});});
+document.querySelector('.fq').addEventListener('click',e=>{if(e.target.closest('a[href="#nil-sheet"]')){nilAll=true;dash.draw('nil-rows');}});
 document.querySelectorAll('.fq [data-nsort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.nsort;nsort={k,d:nsort.k===k?-nsort.d:-1};document.querySelectorAll('.fq [data-nsort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',nsort.d<0?'descending':'ascending');dash.draw('nil-rows');}));
 </script></body></html>
