@@ -59,7 +59,7 @@
 
 <section class="fq-kpis" id="totals" aria-label="Totals">
 <div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-by" data-draw="by-fq"></div></div>
-<div class="fq-card" id="kpi-li-followers"><p class="fq-sub">Randy's followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
+<div class="fq-card" id="kpi-li-followers"><p class="fq-sub">RK followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
 <div class="fq-card" id="kpi-video"><p class="fq-sub">Video views, today and all time</p><div class="fq-pair"><div><div class="fq-big" data-draw="k-vtoday" data-source="videototals" data-row="0" data-field="today">—</div><span class="fq-sub">today</span></div><div><div class="fq-big" data-draw="k-vtotal" data-source="videototals" data-row="0" data-field="total">—</div><span class="fq-sub">total</span></div></div><div class="fq-by fq-by3" data-draw="by-video"></div></div>
 <div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
 <div class="fq-card" id="kpi-today"><p class="fq-sub">New followers today</p><div class="fq-big" data-draw="k-today" data-source="todaytotal" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-today"></div></div>
@@ -74,8 +74,8 @@
 <p class="fq-sub">Facebook reports each day's total the next day. Faded sites have no views to show yet.</p>
 <div class="fq-legend" data-draw="lg-views"></div>
 <div class="fq-chart" data-draw="chart-views"></div></div>
-<div class="fq-card" id="chart-views-fq" data-embeddable data-source="daily"><h2>Views by day, without Randy's LinkedIn</h2>
-<p class="fq-sub">Every FanQuake account, plus the FanQuake posts on Randy's own X, TikTok and Instagram.</p>
+<div class="fq-card" id="chart-views-fq" data-embeddable data-source="daily"><h2>Views by day, without RK LinkedIn</h2>
+<p class="fq-sub">Every FanQuake account, plus the FanQuake posts on RK X, RK TikTok and RK Instagram.</p>
 <div class="fq-legend" data-draw="lg-views-fq"></div>
 <div class="fq-chart" data-draw="chart-views-fq"></div></div>
 <div class="fq-card" style="grid-column:1/-1" id="chart-followers" data-embeddable data-source="daily"><h2>New followers by day</h2>
@@ -87,7 +87,7 @@
 <section id="by-site"><h2>Each site, last 7 days</h2>
 <div class="fq-cards" data-draw="cards"></div></section>
 
-<section class="fq-card" id="nil-sheet" data-embeddable><h2>NIL Sheet on Randy's LinkedIn, every issue</h2>
+<section class="fq-card" id="nil-sheet" data-embeddable><h2>NIL Sheet on RK LinkedIn, every issue</h2>
 <p class="fq-sub">Updated as of <span data-draw="nil-updated" data-source="accounts" data-where="id=li_me" data-field="updated">—</span>. Starts with the first issue posted there.</p>
 <p class="fq-lead"><b data-draw="n-issues" data-source="niltotals" data-row="0" data-field="issues">—</b> issues have <b data-draw="n-views" data-source="niltotals" data-row="0" data-field="views">—</b> views, an average of <b data-draw="n-avg" data-source="niltotals" data-row="0" data-field="average">—</b> each. The best is <b data-draw="n-best" data-source="niltotals" data-row="0" data-field="best">—</b> with <b data-draw="n-bestv" data-source="niltotals" data-row="0" data-field="best_views">—</b>.</p>
 <div class="fq-stats fq-wide">
@@ -99,14 +99,14 @@
 </div>
 <div class="fq-chart" data-draw="nil-chart" data-source="niltable"></div>
 <div class="fq-scroll"><table data-source="niltable" data-row-key="post_id"><thead><tr>
-<th data-field="title"><button data-nsort="title">Issue</button></th><th data-field="posted_at"><button data-nsort="posted_at">Posted</button></th><th data-field="views"><button data-nsort="views">Views</button></th><th data-field="new_views"><button data-nsort="new_views">New</button></th><th data-field="viewers"><button data-nsort="viewers">People reached</button></th><th data-field="out_of_network_pct"><button data-nsort="out_of_network_pct">Outside his network %</button></th><th data-field="likes"><button data-nsort="likes">Likes</button></th><th data-field="comments"><button data-nsort="comments">Comments</button></th><th data-field="shares"><button data-nsort="shares">Reposts</button></th><th data-field="link_clicks"><button data-nsort="link_clicks">Site clicks</button></th><th data-field="follows"><button data-nsort="follows">Followers gained</button></th><th data-field="engagement_rate"><button data-nsort="engagement_rate">Eng. rate %</button></th>
+<th data-field="title"><button data-nsort="title">Issue</button></th><th data-field="posted_at"><button data-nsort="posted_at">Posted</button></th><th data-field="views"><button data-nsort="views">Views</button></th><th data-field="new_views"><button data-nsort="new_views">New</button></th><th data-field="viewers"><button data-nsort="viewers">People reached</button></th><th data-field="out_of_network_pct"><button data-nsort="out_of_network_pct">Outside RK network %</button></th><th data-field="likes"><button data-nsort="likes">Likes</button></th><th data-field="comments"><button data-nsort="comments">Comments</button></th><th data-field="shares"><button data-nsort="shares">Reposts</button></th><th data-field="link_clicks"><button data-nsort="link_clicks">Site clicks</button></th><th data-field="follows"><button data-nsort="follows">Followers gained</button></th><th data-field="engagement_rate"><button data-nsort="engagement_rate">Eng. rate %</button></th>
 </tr></thead><tbody id="nil-body" data-draw="nil-rows"></tbody></table></div>
 <button type="button" class="fq-more" id="nil-more" aria-controls="nil-body" aria-expanded="false" hidden></button>
 </section>
 
 <section class="fq-card" id="posts">
 <div class="fq-row"><div><h2>Every post</h2><p class="fq-sub">Click a column to sort. "New" is views since the last check. Engagement rate is likes, comments, shares and saves divided by views, left blank when a site counts more of those than views.</p></div>
-<select class="dash-select" id="fq-filter" aria-label="Show posts from"><option value="">All sites</option><option value="fb">FQ Facebook</option><option value="ig">FQ Instagram</option><option value="li_page">FQ LinkedIn</option><option value="x">FQ X</option><option value="tiktok">FQ TikTok</option><option value="bluesky">FQ Bluesky</option><option value="threads">FQ Threads</option><option value="li_me">Randy's LinkedIn</option><option value="x_me">Randy's X</option><option value="tt_me">Randy's TikTok</option><option value="ig_me">Randy's Instagram</option></select></div>
+<select class="dash-select" id="fq-filter" aria-label="Show posts from"><option value="">All sites</option><option value="fb">FQ Facebook</option><option value="ig">FQ Instagram</option><option value="li_page">FQ LinkedIn</option><option value="x">FQ X</option><option value="tiktok">FQ TikTok</option><option value="bluesky">FQ Bluesky</option><option value="threads">FQ Threads</option><option value="li_me">RK LinkedIn</option><option value="x_me">RK X</option><option value="tt_me">RK TikTok</option><option value="ig_me">RK Instagram</option></select></div>
 <div class="fq-scroll"><table data-source="posttable" data-row-key="post_id"><thead><tr>
 <th data-field="title"><button data-sort="title">Post</button></th><th class="l" data-field="site"><button data-sort="site">Site</button></th><th data-field="posted_at"><button data-sort="posted_at">Posted</button></th><th data-field="views" aria-sort="descending"><button data-sort="views">Views</button></th><th data-field="new_views"><button data-sort="new_views">New</button></th><th data-field="likes"><button data-sort="likes">Likes</button></th><th data-field="comments"><button data-sort="comments">Comments</button></th><th data-field="shares"><button data-sort="shares">Shares</button></th><th data-field="saves"><button data-sort="saves">Saves</button></th><th data-field="engagement_rate"><button data-sort="engagement_rate">Eng. rate %</button></th>
 </tr></thead><tbody id="post-body" data-draw="post-rows"></tbody></table></div>
@@ -126,7 +126,7 @@
 </main>
 <script src="d3.min.js"></script><script>
 const dash=(()=>{const files=['posts','accounts','daily','comments'],raw={},calcs={},draws={},memo={};let state='loading';
-const clean=r=>{const o={};for(const k in r){const v=r[k];o[k]=v===''?null:(/^-?\d+(\.\d+)?$/.test(v)?+v:v);if((k==='account'||k==='note')&&/^Your /.test(v))o[k]="Randy's "+v.slice(5);if(k==='note'&&/Claude browser/.test(v))o[k]='Not tracked yet.';}return o;};
+const clean=r=>{const o={};for(const k in r){const v=r[k];o[k]=v===''?null:(/^-?\d+(\.\d+)?$/.test(v)?+v:v);if((k==='account'||k==='note')&&/^Your /.test(v))o[k]="RK "+v.slice(5);if(k==='note'&&/Claude browser/.test(v))o[k]='Not tracked yet.';}return o;};
 const get=n=>{if(n in memo)return memo[n];return memo[n]=calcs[n]?calcs[n].fn(...calcs[n].inputs.map(get)):raw[n];};
 const run=n=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{try{draws[n](el);}catch(e){console.error(n,e);}});
 const all=()=>Object.keys(draws).forEach(run);
@@ -218,7 +218,7 @@ dash.draw('by-video',el=>{el.replaceChildren();const g=dash.data('videosites');i
  ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),d=d3.select(el).append('div');d.append('span').text(NAMES[k]);['today','total'].forEach(f=>{const b=d.append('b').text(a?(f==='today'&&a[f]>0?'+':'')+fmt(a[f]):'—');});});});
 dash.draw('by-since',by('since_check',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
 dash.draw('chart-views',el=>bars(el,'views','Views',ORDER));
-dash.draw('chart-views-fq',el=>bars(el,'views',"Views without Randy's LinkedIn",NOLI));
+dash.draw('chart-views-fq',el=>bars(el,'views',"Views without RK LinkedIn",NOLI));
 dash.draw('chart-followers',el=>bars(el,'new_followers','New followers',ORDER));
 
 const link=(sel,url,text)=>/^https?:\/\//.test(url||'')?sel.append('a').attr('href',url).attr('target','_blank').attr('rel','noopener').text(text):sel.append('span').text(text);
@@ -239,7 +239,7 @@ dash.draw('cards',el=>{
  const w=c.append('div').attr('class','fq-stats');
  [['views','Views'],['issues','Issues'],['average','Avg. per issue'],['likes','Likes'],['comments','Comments'],['shares','Reposts'],['link_clicks','Site clicks'],['engagement_rate','Eng. rate %'],['best_views','Best issue, views']].forEach(([k,l])=>{const d=w.append('div');d.append('span').text(l);d.append('b').attr('data-source','niltotals').attr('data-row','0').attr('data-field',k).text(fmt(t[k]));});
  c.append('p').attr('class','fq-sub').style('margin-top','10px').append('a').attr('href','#nil-sheet').text('See every issue');}}
- if(a.note)c.append('p').attr('class','fq-sub').style('margin-top','10px').text(a.note.replace(/^Your /,"Randy's "));});});
+ if(a.note)c.append('p').attr('class','fq-sub').style('margin-top','10px').text(a.note.replace(/^Your /,"RK "));});});
 
 let sort={k:'views',d:-1};const day=s=>d3.utcFormat('%b %-d')(new Date(s.slice(0,10)+'T00:00:00Z'));
 const td=(tr,v,l)=>tr.append('td').attr('class',l?'l':null).text(fmt(v));
