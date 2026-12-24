@@ -1,29 +1,33 @@
 post_id,account,title,type,posted_at,views,views_prior,viewers,likes,comments,shares,saves,follows,watch_minutes,avg_watch_seconds,views_3s,out_of_network_pct,link_clicks,headline,url,views_day_start,day_start_date
-x_me_pizza,x_me,Did the post sell pizza?,Image,2026-12-23 16:58,8,3,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2135857515111895204,0,2026-12-23
-lp_pizza,li_page,Did the post sell pizza?,Image,2026-12-23 17:02,24,19,,2,1,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7541624234620428290/,0,2026-12-23
-fb_pizza,fb,Did the post sell pizza?,Image,2026-12-23 16:57,5,2,2,0,0,0,0,,,,,,,,https://www.facebook.com/1604932094988292/posts/1605057924975709,0,2026-12-23
-ig_pizza_dec23,ig,Did the post sell pizza? (Dec 23),Image,2026-12-23 16:56,3,3,1,0,0,0,0,0,,,,,,,https://www.instagram.com/p/DhTpP_zjUd2/,0,2026-12-23
-x_me_talent,x_me,FanQuake for Talent,Video,2026-12-23 15:02,142,140,,2,0,0,,,,,,,,,https://x.com/randyrockets/status/2135828325004136734,0,2026-12-23
-tt_fans,tt_me,FanQuake for Fans,Video,2026-12-23 13:54,38,28,,1,0,1,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7722574389069352206,0,2026-12-23
+x_me_duke,x_me,Duke gets paid in stock,Image,2026-12-23 20:57,,,,,,,,,,,,,,,https://x.com/randyrockets/status/2135917839907168393,0,2026-12-23
+fb_duke,fb,Duke gets paid in stock,Image,2026-12-23 20:57,0,,0,0,0,0,0,0,,,,,,,https://www.facebook.com/photo.php?fbid=1605197374961764&set=a.452085546939625&type=3,0,2026-12-23
+ig_duke,ig,Duke gets paid in stock,Image,2026-12-23 20:57,0,,,0,0,0,0,0,,,,,,,https://www.instagram.com/p/DhUEv0SDaPZ/,0,2026-12-23
+lp_duke,li_page,Duke gets paid in stock,Image,2026-12-23 20:57,77,,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541683609502482432/,0,2026-12-23
+x_me_pizza,x_me,Did the post sell pizza?,Image,2026-12-23 16:58,11,8,,,0,0,,,,,,,,,https://x.com/randyrockets/status/2135857515111895204,0,2026-12-23
+lp_pizza,li_page,Did the post sell pizza?,Image,2026-12-23 17:02,26,24,,2,1,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7541624234620428290/,0,2026-12-23
+fb_pizza,fb,Did the post sell pizza?,Image,2026-12-23 16:57,16,5,8,2,1,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1605057924975709,0,2026-12-23
+ig_pizza_dec23,ig,Did the post sell pizza? (Dec 23),Image,2026-12-23 16:56,5,3,3,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhTpP_zjUd2/,0,2026-12-23
+x_me_talent,x_me,FanQuake for Talent,Video,2026-12-23 15:02,146,142,,2,0,0,,,,,,,,,https://x.com/randyrockets/status/2135828325004136734,0,2026-12-23
+tt_fans,tt_me,FanQuake for Fans,Video,2026-12-23 13:54,42,38,,1,0,1,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7722574389069352206,0,2026-12-23
 x_me_drill,x_me,Your drill. Your deal.,Image,2026-12-23 12:57,74,74,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135797043553607738,0,2026-12-23
-fb_drill,fb,Your drill. Your deal.,Image,2026-12-23 12:57,32,23,7,2,0,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1604902651657903,0,2026-12-23
-ig_drill,ig,Your drill. Your deal.,Image,2026-12-23 12:56,4,4,3,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhTNyeQDWOW/,0,2026-12-23
+fb_drill,fb,Your drill. Your deal.,Image,2026-12-23 12:57,34,32,18,2,0,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1604902651657903,0,2026-12-23
+ig_drill,ig,Your drill. Your deal.,Image,2026-12-23 12:56,5,4,3,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhTNyeQDWOW/,0,2026-12-23
 lp_drill,li_page,Your drill. Your deal.,Image,2026-12-23 12:57,35,35,,1,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541562669686771712/,0,2026-12-23
-fb_brands,fb,FanQuake for Brands,Video,2026-12-23 12:01,157,155,152,1,0,0,0,0,5.1,2,12,,,,https://www.facebook.com/reel/1508408984700124/,0,2026-12-23
-li_97,li_me,NIL Sheet #97,Link,2026-12-23 09:02,321,315,,2,5,0,,1,,,,,0,NCAA clears the Class of 2022 for a fifth year; Northwestern raises $80M for its roster,https://www.linkedin.com/feed/update/urn:li:activity:7541503618777096192/,0,2026-12-23
-x_me_season,x_me,One more season,Image,2026-12-23 08:57,20,20,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135736665826087117,0,2026-12-23
-fb_season,fb,One more season,Image,2026-12-23 08:57,28,26,14,3,0,0,0,0,,,,,,,https://www.facebook.com/photo.php?fbid=1604689548345880&set=a.452085546939625&type=3,0,2026-12-23
-ig_season,ig,One more season,Image,2026-12-23 08:56,4,4,6,5,1,0,0,0,,,,,,,https://www.instagram.com/p/DhSyVkbDBgH/,0,2026-12-23
-lp_season,li_page,One more season,Image,2026-12-23 08:57,80,79,,3,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541502315233533953/,0,2026-12-23
-x_me_durant,x_me,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:57,52,51,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135555334919925875,,
-fb_durant,fb,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:56,63,63,39,5,0,0,0,0,,,,,,,https://www.facebook.com/photo.php?fbid=1604135935067908&set=a.452085546939625&type=3,,
-lp_durant,li_page,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:57,461,460,,3,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541320968267390976/,,
+fb_brands,fb,FanQuake for Brands,Video,2026-12-23 12:01,161,157,157,1,0,0,0,0,5.7,2,13,,,,https://www.facebook.com/reel/1508408984700124/,0,2026-12-23
+li_97,li_me,NIL Sheet #97,Link,2026-12-23 09:02,339,321,197,2,5,0,,1,,,,21,0,NCAA clears the Class of 2022 for a fifth year; Northwestern raises $80M for its roster,https://www.linkedin.com/feed/update/urn:li:activity:7541503618777096192/,0,2026-12-23
+x_me_season,x_me,One more season,Image,2026-12-23 08:57,21,20,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135736665826087117,0,2026-12-23
+fb_season,fb,One more season,Image,2026-12-23 08:57,32,28,17,4,0,0,0,0,,,,,,,https://www.facebook.com/photo.php?fbid=1604689548345880&set=a.452085546939625&type=3,0,2026-12-23
+ig_season,ig,One more season,Image,2026-12-23 08:56,17,4,8,5,1,0,0,0,,,,,,,https://www.instagram.com/p/DhSyVkbDBgH/,0,2026-12-23
+lp_season,li_page,One more season,Image,2026-12-23 08:57,80,80,,3,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541502315233533953/,0,2026-12-23
+x_me_durant,x_me,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:57,52,52,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135555334919925875,52,2026-12-23
+fb_durant,fb,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:56,63,63,39,5,0,0,0,0,,,,,,,https://www.facebook.com/photo.php?fbid=1604135935067908&set=a.452085546939625&type=3,63,2026-12-23
+lp_durant,li_page,"Nike cuts Durant, Team KD stays",Image,2026-12-22 20:57,462,461,,3,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7541320968267390976/,461,2026-12-23
 x_me_hype,x_me,What if hyping your favorites paid?,Post,2026-12-22 19:23,166,166,,3,0,0,,,,,,,,,https://x.com/randyrockets/status/2135531753645437226,81,2026-12-23
 x_me_fans,x_me,FanQuake for Fans,Video,2026-12-22 19:37,25,25,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2135535243222204797,7,2026-12-23
-tt_talent,tt_me,FanQuake for Talent,Video,2026-12-22 18:32,68,68,,3,0,8,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7722275290906414367,25,2026-12-23
-fb_talent,fb,FanQuake for Talent,Video,2026-12-21 19:58,479,479,337,11,2,5,0,3,58.1,8,168,,,,https://www.facebook.com/reel/2321893871709459/,445,2026-12-23
-fb_fans,fb,FanQuake for Fans,Video,2026-12-22 12:00,115,114,60,5,2,1,0,0,17.8,11,51,,,,https://www.facebook.com/reel/1218458860858293/,81,2026-12-23
-ig_talent,ig,FanQuake for Talent,Reel,2026-12-22 10:45,18,18,19,5,1,0,0,1,14.8,34,,,,,https://www.instagram.com/reel/DhQZwW1g3OX/,9,2026-12-23
+tt_talent,tt_me,FanQuake for Talent,Video,2026-12-22 18:32,68,68,,3,0,9,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7722275290906414367,25,2026-12-23
+fb_talent,fb,FanQuake for Talent,Video,2026-12-21 19:58,480,479,337,11,2,5,0,3,58.8,8,169,,,,https://www.facebook.com/reel/2321893871709459/,445,2026-12-23
+fb_fans,fb,FanQuake for Fans,Video,2026-12-22 12:00,117,115,61,5,2,1,0,0,18.0,11,52,,,,https://www.facebook.com/reel/1218458860858293/,81,2026-12-23
+ig_talent,ig,FanQuake for Talent,Reel,2026-12-22 10:45,34,18,20,5,1,1,0,2,14.8,33,,,,,https://www.instagram.com/reel/DhQZwW1g3OX/,9,2026-12-23
 ig_fans,ig,FanQuake for Fans,Reel,2026-12-22 10:43,6,6,6,0,0,0,0,0,0.7,7,,,,,https://www.instagram.com/reel/DhQZbJ0BpyJ/,4,2026-12-23
 ig_brands,ig,FanQuake for Brands,Reel,2026-12-22 10:42,10,10,8,0,0,0,0,0,2.2,16,,,,,https://www.instagram.com/reel/DhQZZ_4hnW2/,7,2026-12-23
 ig_orgs,ig,FanQuake for Organizations,Reel,2026-12-22 10:39,11,11,10,0,0,0,0,0,0.6,3,,,,,https://www.instagram.com/reel/DhQZNddhpp5/,7,2026-12-23
@@ -31,28 +35,28 @@ ig_michigan,ig,Michigan takes 14 Wake Forest coaches,Image,2026-12-22 08:14,6,6,
 ig_terms,ig,Can you post Friday?,Image,2026-12-22 08:13,13,13,8,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIkjKjQXk/,8,2026-12-23
 ig_pizza,ig,Did the post sell pizza?,Image,2026-12-22 08:12,16,16,10,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIgb1oFxa/,12,2026-12-23
 ig_cap,ig,20% foreign-player cap,Image,2026-12-22 08:12,15,15,7,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIcSTjRed/,13,2026-12-23
-ig_durant,ig,"Nike cuts Durant, Team KD stays",Image,2026-12-22 08:11,7,6,5,0,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIUAbgDRY/,4,2026-12-23
+ig_durant,ig,"Nike cuts Durant, Team KD stays",Image,2026-12-22 08:11,7,7,6,0,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIUAbgDRY/,4,2026-12-23
 ig_link,ig,Who sent you that link?,Image,2026-12-22 08:10,15,15,9,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQIOzODXlg/,13,2026-12-23
 ig_runitback,ig,Run it back?,Image,2026-12-22 08:09,29,29,15,1,0,0,0,1,,,,,,,https://www.instagram.com/p/DhQIKocj_5i/,16,2026-12-23
 ig_underwood,ig,No. 1 recruit enters the portal,Image,2026-12-22 08:01,11,11,6,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQHMrJiTF7/,10,2026-12-23
-li_96,li_me,NIL Sheet #96,Link,2026-12-22 09:03,170,168,74,2,1,0,,0,,,,20,0,Bryce Underwood leaves Michigan; Nike drops Kevin Durant but keeps his Texas NIL team,https://www.linkedin.com/feed/update/urn:li:share:7541141243251224576/,136,2026-12-23
-li_95,li_me,NIL Sheet #95,Link,2026-12-21,912,912,527,3,0,0,,0,,,,12,0,Now the new college sports law has to work; coaches push back on the international cap,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,904,2026-12-23
-li_94,li_me,NIL Sheet #94,Link,2026-12-20,1115,1114,600,2,1,1,,0,,,,4,0,Congress sends the college sports bill to Trump; Miami ends Castellanos's run,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,1102,2026-12-23
-li_93,li_me,NIL Sheet #93,Link,2026-12-19,548,548,349,4,3,1,,0,,,,21,0,Appeals court keeps Castellanos in tonight's playoff game; Senate eyes a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,541,2026-12-23
-li_92,li_me,NIL Sheet #92,Link,2026-12-18,386,386,245,3,1,0,,0,,,,17,1,A Texas judge clears Texas Tech's QB; the Senate lines up a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,376,2026-12-23
-li_91,li_me,NIL Sheet #91,Link,2026-12-17,195,195,107,5,1,0,,0,,,,15,0,Thune doubts the college sports bill; Big 12 hires a TV dealmaker,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,188,2026-12-23
-li_90,li_me,NIL Sheet #90,Link,2026-12-16,173,173,96,3,0,0,,0,,,,26,0,House passes the college sports bill; a court benches Texas Tech's QB,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,173,2026-12-23
+li_96,li_me,NIL Sheet #96,Link,2026-12-22 09:03,175,170,76,2,1,0,,0,,,,19,0,Bryce Underwood leaves Michigan; Nike drops Kevin Durant but keeps his Texas NIL team,https://www.linkedin.com/feed/update/urn:li:share:7541141243251224576/,136,2026-12-23
+li_95,li_me,NIL Sheet #95,Link,2026-12-21,914,912,529,3,0,0,,0,,,,12,0,Now the new college sports law has to work; coaches push back on the international cap,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,904,2026-12-23
+li_94,li_me,NIL Sheet #94,Link,2026-12-20,1115,1115,601,2,1,1,,0,,,,4,0,Congress sends the college sports bill to Trump; Miami ends Castellanos's run,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,1102,2026-12-23
+li_93,li_me,NIL Sheet #93,Link,2026-12-19,547,548,351,4,3,1,,0,,,,21,0,Appeals court keeps Castellanos in tonight's playoff game; Senate eyes a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,541,2026-12-23
+li_92,li_me,NIL Sheet #92,Link,2026-12-18,386,386,247,3,1,0,,0,,,,17,1,A Texas judge clears Texas Tech's QB; the Senate lines up a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,376,2026-12-23
+li_91,li_me,NIL Sheet #91,Link,2026-12-17,195,195,108,5,1,0,,0,,,,15,0,Thune doubts the college sports bill; Big 12 hires a TV dealmaker,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,188,2026-12-23
+li_90,li_me,NIL Sheet #90,Link,2026-12-16,174,173,96,3,0,0,,0,,,,26,0,House passes the college sports bill; a court benches Texas Tech's QB,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,173,2026-12-23
 lp_repost,li_page,Repost by Lauren Wolfe,Repost,2026-12-19,18,18,,1,0,0,,,,,,,,,https://lnkd.in/p/gQYS55Ca,16,2026-12-23
 x_pcsa,x,Quote of SEC Country on the new law,Post,2026-12-20,12,12,,0,0,0,,,,,,,,,https://x.com/fanquakeinc/status/2134644301476864341,7,2026-12-23
-li_74,li_me,NIL Sheet #74,Link,2026-11-30,294,293,141,3,0,0,,0,,,,12,1,The PCSA slips a week; schools keep coaches to save roster money (Nov 30),https://www.linkedin.com/feed/update/urn:li:activity:7533441657287905280/,293,2026-12-23
-li_75,li_me,NIL Sheet #75,Link,2026-12-01,231,229,92,2,0,0,,0,,,,11,1,NIL AM - LSU lawyers up with Kessler; the White House wants the Senate bill [Dec 1],https://www.linkedin.com/feed/update/urn:li:activity:7533557729768960001/,229,2026-12-23
-li_76,li_me,NIL Sheet #76,Link,2026-12-02,249,248,93,1,0,0,,0,,,,26,0,The SEC's own memos warned about pro athletes; signing day opens,https://www.linkedin.com/feed/update/urn:li:activity:7533943763086258176/,247,2026-12-23
-li_77,li_me,NIL Sheet #77,Link,2026-12-03,270,269,114,2,0,0,,0,,,,22,0,Morning NIL (Dec 3): SEC delays the LSU vote to Monday; signing day rewards the spenders,https://www.linkedin.com/feed/update/urn:li:activity:7534273610480320512/,268,2026-12-23
+li_74,li_me,NIL Sheet #74,Link,2026-11-30,295,294,141,3,0,0,,0,,,,12,1,The PCSA slips a week; schools keep coaches to save roster money (Nov 30),https://www.linkedin.com/feed/update/urn:li:activity:7533441657287905280/,293,2026-12-23
+li_75,li_me,NIL Sheet #75,Link,2026-12-01,232,231,92,2,0,0,,0,,,,11,1,NIL AM - LSU lawyers up with Kessler; the White House wants the Senate bill [Dec 1],https://www.linkedin.com/feed/update/urn:li:activity:7533557729768960001/,229,2026-12-23
+li_76,li_me,NIL Sheet #76,Link,2026-12-02,251,249,93,1,0,0,,0,,,,26,0,The SEC's own memos warned about pro athletes; signing day opens,https://www.linkedin.com/feed/update/urn:li:activity:7533943763086258176/,247,2026-12-23
+li_77,li_me,NIL Sheet #77,Link,2026-12-03,271,270,114,2,0,0,,0,,,,22,0,Morning NIL (Dec 3): SEC delays the LSU vote to Monday; signing day rewards the spenders,https://www.linkedin.com/feed/update/urn:li:activity:7534273610480320512/,268,2026-12-23
 li_78,li_me,NIL Sheet #78,Link,2026-12-04,227,227,94,2,0,0,,0,,,,13,0,NIL Daily - Dec 4 - LSU stays in the SEC; the PCSA gets its floor week,https://www.linkedin.com/feed/update/urn:li:activity:7534620795998744577/,226,2026-12-23
-li_79,li_me,NIL Sheet #79,Link,2026-12-05,317,317,132,1,0,0,,0,,,,23,0,The House takes up the Senate's PCSA as written; Mora sues Colorado State,https://www.linkedin.com/feed/update/urn:li:activity:7534997795896758272/,319,2026-12-23
+li_79,li_me,NIL Sheet #79,Link,2026-12-05,319,317,132,1,0,0,,0,,,,23,0,The House takes up the Senate's PCSA as written; Mora sues Colorado State,https://www.linkedin.com/feed/update/urn:li:activity:7534997795896758272/,319,2026-12-23
 li_80,li_me,NIL Sheet #80,Link,2026-12-06,220,220,90,1,0,0,,0,,,,19,1,The last Power 4 title games; agents push back on the SEC contract,https://www.linkedin.com/feed/update/urn:li:activity:7535384007258259456/,220,2026-12-23
 li_81,li_me,NIL Sheet #81,Link,2026-12-07,185,185,87,3,0,0,,0,,,,12,0,The college sports bill hits the House floor; bowl opt-outs spread,https://www.linkedin.com/feed/update/urn:li:activity:7535734466409951232/,185,2026-12-23
-li_82,li_me,NIL Sheet #82,Link,2026-12-08,146,146,54,1,0,0,,0,,,,8,0,The college sports bill's Thursday vote; conferences draft a Plan B,https://www.linkedin.com/feed/update/urn:li:activity:7536096838257602561/,150,2026-12-23
+li_82,li_me,NIL Sheet #82,Link,2026-12-08,150,146,54,1,0,0,,0,,,,8,0,The college sports bill's Thursday vote; conferences draft a Plan B,https://www.linkedin.com/feed/update/urn:li:activity:7536096838257602561/,150,2026-12-23
 li_83,li_me,NIL Sheet #83,Link,2026-12-09,157,157,65,1,0,0,,0,,,,22,0,The college sports bill reaches the Rules Committee; the settlement goes to the appeals court,https://www.linkedin.com/feed/update/urn:li:activity:7536459197966749697/,157,2026-12-23
 li_84,li_me,NIL Sheet #84,Link,2026-12-10,172,172,90,2,0,0,,0,,,,12,0,The college sports bill gets its House vote today; playoff payrolls run from $18M to $52M,https://www.linkedin.com/feed/update/urn:li:activity:7536836673079427072/,172,2026-12-23
 li_85,li_me,NIL Sheet #85,Link,2026-12-11,385,385,204,2,0,0,,0,,,,15,0,The college sports bill fails in the House; Michigan hires Wake Forest's Jake Dickert,https://www.linkedin.com/feed/update/urn:li:activity:7537199081446895617/,385,2026-12-23
