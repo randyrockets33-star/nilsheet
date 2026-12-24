@@ -139,7 +139,7 @@ calc:(n,o)=>{calcs[n]=o;},draw:(n,f)=>{if(f)draws[n]=f;if(state!=='loading')run(
 
 const num=v=>v===null||v===undefined||v===''?null:+v;
 const WEEK=7;
-const NAMES={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+const NAMES={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"RK LinkedIn",x_me:"RK X",tt_me:"RK TikTok",ig_me:"RK Instagram"};
 window.fqNum=num;
 const ORDER=['fb','ig','li_page','x','tiktok','bluesky','threads','x_me','tt_me','ig_me','li_me'];
 const PAL=[...new Set([...dash.colors,'#7f8c9b','#b48ae0','#c7b23c','#4fb7c9','#a0522d','#9bbf5a'])];
@@ -148,14 +148,14 @@ const NOLI=ORDER.filter(k=>k!=='li_me');
 
 dash.calc('posttable',{title:'Posts with rates',description:'Each post with new views since the last check and its engagement rate, for posts from the 7 days ending on the newest day tracked.',inputs:['posts','daily'],fn:(posts,daily)=>{
  const n=v=>v===null||v===undefined||v===''?null:+v;
- const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+ const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"RK LinkedIn",x_me:"RK X",tt_me:"RK TikTok",ig_me:"RK Instagram"};
  const last=daily.map(d=>d.date).sort().pop();
  const from=new Date(Date.parse(last+'T00:00:00Z')-6*864e5).toISOString().slice(0,10);
  return posts.filter(p=>p.posted_at.slice(0,10)>=from).map(p=>{const v=n(p.views),e=['likes','comments','shares','saves'].reduce((s,k)=>s+(n(p[k])||0),0);
  return {post_id:p.post_id,account:p.account,site:names[p.account]||p.account,title:p.title,type:p.type,posted_at:p.posted_at,url:p.url,views:v,new_views:n(p.views_prior)===null||v===null?null:v-n(p.views_prior),likes:n(p.likes),comments:n(p.comments),shares:n(p.shares),saves:n(p.saves),engagements:e,engagement_rate:v&&e<=v?Math.round(e/v*1000)/10:null};});}});
 
 dash.calc('videotable',{title:'Video watch figures',description:'Watch time and the share of views lasting 3 seconds or more, for each video.',inputs:['posts'],fn:(posts)=>{
- const n=v=>v===null||v===undefined||v===''?null:+v;const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"Randy\'s LinkedIn",x_me:"Randy\'s X",tt_me:"Randy\'s TikTok",ig_me:"Randy\'s Instagram"};
+ const n=v=>v===null||v===undefined||v===''?null:+v;const names={fb:'FQ Facebook',ig:'FQ Instagram',li_page:'FQ LinkedIn',x:'FQ X',tiktok:'FQ TikTok',bluesky:'FQ Bluesky',threads:'FQ Threads',li_me:"RK LinkedIn",x_me:"RK X",tt_me:"RK TikTok",ig_me:"RK Instagram"};
  return posts.filter(p=>n(p.watch_minutes)!==null).map(p=>({post_id:p.post_id,title:p.title,site:names[p.account]||p.account,url:p.url,views:n(p.views),viewers:n(p.viewers),avg_watch_seconds:n(p.avg_watch_seconds),watch_minutes:n(p.watch_minutes),hook_rate:n(p.views_3s)===null||!n(p.views)?null:Math.round(n(p.views_3s)/n(p.views)*1000)/10})).sort((a,b)=>b.views-a.views);}});
 
 dash.calc('sites',{title:'Each site, last 7 days',description:'Follower counts per account, with totals of its posts from the last 7 days.',inputs:['accounts','posttable'],fn:(accounts,posttable)=>{
