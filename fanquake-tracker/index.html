@@ -119,7 +119,8 @@
 <button type="button" class="fq-more" id="video-more" aria-controls="video-body" aria-expanded="false" hidden></button></section>
 
 <section class="fq-card" id="comments"><h2>Comments on FanQuake accounts</h2>
-<div data-draw="comments" data-source="comments"></div></section>
+<div id="comment-list" data-draw="comments" data-source="comments"></div>
+<button type="button" class="fq-more" id="comment-more" aria-controls="comment-list" aria-expanded="false" hidden></button></section>
 </div>
 
 </main>
@@ -255,9 +256,11 @@ document.querySelectorAll('.fq [data-sort]').forEach(b=>b.addEventListener('clic
  document.querySelectorAll('.fq [data-sort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',sort.d<0?'descending':'ascending');dash.draw('post-rows');}));
 let videoAll=false;document.getElementById('video-more').addEventListener('click',()=>{videoAll=!videoAll;dash.draw('video-rows');if(!videoAll)document.getElementById('video-more').scrollIntoView({block:'center'});});
 dash.draw('video-rows',el=>{el.replaceChildren();const g=dash.data('videotable'),more=document.getElementById('video-more');more.hidden=true;if(g.status!=='ok')return;more.hidden=g.data.length<=3;more.textContent=videoAll?'Show fewer videos':'Show all '+g.data.length+' videos';more.setAttribute('aria-expanded',videoAll);g.data.slice(0,videoAll?undefined:3).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);['views','viewers','avg_watch_seconds','watch_minutes','hook_rate'].forEach(k=>td(tr,p[k]));});});
-dash.draw('comments',el=>{el.replaceChildren();const g=dash.data('comments');if(g.status!=='ok'){el.textContent=g.status==='error'?"The comments didn't load.":'—';return;}
+let commentAll=false;document.getElementById('comment-more').addEventListener('click',()=>{commentAll=!commentAll;dash.draw('comments');if(!commentAll)document.getElementById('comment-more').scrollIntoView({block:'center'});});
+dash.draw('comments',el=>{el.replaceChildren();const g=dash.data('comments'),more=document.getElementById('comment-more');more.hidden=true;if(g.status!=='ok'){el.textContent=g.status==='error'?"The comments didn't load.":'—';return;}
  if(!g.data.length){el.textContent='No comments yet.';return;}
- [...g.data].sort((a,b)=>d3.descending(a.commented_at,b.commented_at)).slice(0,15).forEach(c=>{const d=d3.select(el).append('div').attr('class','fq-comment');d.append('div').text(c.comment);const s=d.append('div').attr('class','fq-sub');s.append('span').text(c.account+' · '+day(c.commented_at)+' · ');link(s,c.url,c.post);});});
+ more.hidden=g.data.length<=3;more.textContent=commentAll?'Show fewer comments':'Show all '+g.data.length+' comments';more.setAttribute('aria-expanded',commentAll);
+ [...g.data].sort((a,b)=>d3.descending(a.commented_at,b.commented_at)).slice(0,commentAll?undefined:3).forEach(c=>{const d=d3.select(el).append('div').attr('class','fq-comment');if(c.author)d.append('div').style('font-weight','600').text(c.author);d.append('div').text(c.comment);const s=d.append('div').attr('class','fq-sub');s.append('span').text(c.account+' · '+day(c.commented_at)+' · ');link(s,c.url,c.post);});});
 dash.calc('niltable',{title:'NIL Sheet issues on LinkedIn',description:'Every NIL Sheet post on LinkedIn, with new views since the last check and its engagement rate.',inputs:['posts'],fn:(posts)=>{
  const n=v=>v===null||v===undefined||v===''?null:+v;
  return posts.filter(p=>p.account==='li_me'&&/^NIL Sheet #/.test(p.title)).map(p=>{const v=n(p.views),e=(n(p.likes)||0)+(n(p.comments)||0)+(n(p.shares)||0);
