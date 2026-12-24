@@ -37,7 +37,7 @@
 .fq th[aria-sort] button{color:var(--color-fg);font-weight:600}
 .fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
 .fq-chart .fq-tot text{fill:var(--color-fg);font-weight:600;pointer-events:none;paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
-@media(min-width:1000px){.fq-kpis{grid-template-columns:repeat(12,minmax(0,1fr))!important}.fq-kpis>*{grid-column:span 3}}
+@media(min-width:880px){.fq-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .fq-pair{display:flex;gap:28px}.fq-by.fq-by3 div{display:grid;grid-template-columns:1fr 4em 4em}.fq-by3 b,.fq-by3 .r{text-align:right}
 .fq-more{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--cds-border);border-radius:var(--cds-radius);cursor:pointer}.fq-more[hidden]{display:none}.fq-more:hover{background:var(--color-border-line)}.fq-more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
@@ -46,7 +46,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#161615;--color-panel:#1f1f1d;--cds-surface-popover:#2a2a28;--color-border-line:#363633;--cds-border:#454541;--cds-chart-grid:#30302d;--color-fg:#f2f1ec;--color-fg-muted:#a8a79f;--cds-text-secondary:#a8a79f;--color-ok:#62c58a;--color-bad:#ee8279;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--color-fg);font:14px/1.45 var(--font-anthropic-sans)}main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
 .fq>*{min-width:0}select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-panel);color:inherit}
-@media(max-width:999px){.fq-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}}.fq-chead>*{min-width:0;overflow-wrap:anywhere}.fq-chead>:last-child{flex:none}
+@media(max-width:879px){.fq-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}}.fq-chead>*{min-width:0;overflow-wrap:anywhere}.fq-chead>:last-child{flex:none}
 @media(max-width:480px){.fq-row select{width:100%}}
 </style></head><body><main>
 <div class="fq">
@@ -60,9 +60,10 @@
 <section class="fq-kpis" id="totals" aria-label="Totals">
 <div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-by" data-draw="by-fq"></div></div>
 <div class="fq-card" id="kpi-li-followers"><p class="fq-sub">Randy's followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
-<div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
-<div class="fq-card" id="kpi-since"><p class="fq-sub">New followers since last update</p><div class="fq-big" data-draw="k-since" data-source="totals" data-row="0" data-field="since_check">—</div><div class="fq-by" data-draw="by-since"></div></div>
 <div class="fq-card" id="kpi-video"><p class="fq-sub">Video views, today and all time</p><div class="fq-pair"><div><div class="fq-big" data-draw="k-vtoday" data-source="videototals" data-row="0" data-field="today">—</div><span class="fq-sub">today</span></div><div><div class="fq-big" data-draw="k-vtotal" data-source="videototals" data-row="0" data-field="total">—</div><span class="fq-sub">total</span></div></div><div class="fq-by fq-by3" data-draw="by-video"></div></div>
+<div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
+<div class="fq-card" id="kpi-today"><p class="fq-sub">New followers today</p><div class="fq-big" data-draw="k-today" data-source="todaytotal" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-today"></div></div>
+<div class="fq-card" id="kpi-since"><p class="fq-sub">New followers since last update</p><div class="fq-big" data-draw="k-since" data-source="totals" data-row="0" data-field="since_check">—</div><div class="fq-by" data-draw="by-since"></div></div>
 <div class="fq-card" id="kpi-posts"><p class="fq-sub">Posts, last 7 days</p><div class="fq-big" data-draw="k-posts" data-source="totals" data-row="0" data-field="posts">—</div><div class="fq-by" data-draw="by-posts"></div></div>
 <div class="fq-card" id="kpi-eng"><p class="fq-sub">Likes, comments, shares, saves</p><div class="fq-big" data-draw="k-eng" data-source="totals" data-row="0" data-field="engagements">—</div><div class="fq-by" data-draw="by-eng"></div></div>
 <div class="fq-card" id="kpi-er"><p class="fq-sub">Engagement rate</p><div class="fq-big"><span data-draw="k-er" data-source="totals" data-row="0" data-field="engagement_rate">—</span>%</div><div class="fq-by" data-draw="by-er"></div></div>
@@ -161,6 +162,10 @@ dash.calc('sites',{title:'Each site, last 7 days',description:'Follower counts p
  return accounts.map(a=>{const p=(posttable||[]).filter(x=>x.account===a.id),s=k=>p.reduce((t,x)=>t+(x[k]||0),0),v=s('views'),e=s('engagements');
  return {id:a.id,account:a.account,handle:a.handle,url:a.url,note:a.note,followers:n(a.followers),since_check:n(a.followers_prior)===null||n(a.followers)===null?null:n(a.followers)-n(a.followers_prior),new_followers_7d:n(a.new_followers_7d),posts:p.length,views:v,likes:s('likes'),comments:s('comments'),shares:s('shares'),saves:s('saves'),engagements:e,engagement_rate:v&&e<=v?Math.round(e/v*1000)/10:null,beyond_followers_pct:n(a.beyond_followers_pct),beyond_window:a.beyond_window,page_visits_7d:n(a.page_visits_7d)};});}});
 
+dash.calc('todaysites',{title:'New followers today by site',description:'Followers each account gained on the current day.',inputs:['daily'],fn:daily=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),d=daily||[],day=d.reduce((m,r)=>D(r.date)>m?D(r.date):m,'');
+ return d.filter(r=>D(r.date)===day).map(r=>({id:r.account,date:day,new_followers:n(r.new_followers)}));}});
+dash.calc('todaytotal',{title:'New followers today, all sites',description:'Followers gained on the current day across every account.',inputs:['todaysites'],fn:r=>{const a=(r||[]).filter(x=>x.new_followers!==null);return a.length?[{new_followers:a.reduce((t,x)=>t+x.new_followers,0)}]:[];}});
 dash.calc('videosites',{title:'Video views by site',description:"Views of every video, for the current day and in total. The day counts views since the last check of the day before.",inputs:['posts','daily'],fn:(posts,daily)=>{
  const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),day=(daily||[]).reduce((m,r)=>D(r.date)>m?D(r.date):m,''),by={};
  (posts||[]).filter(p=>p.type==='Video'||p.type==='Reel').forEach(p=>{const o=by[p.account]=by[p.account]||{id:p.account,today:0,total:0},v=n(p.views)||0,s=D(p.posted_at)===day?0:D(p.day_start_date)===day?n(p.views_day_start):null;o.total+=v;o.today=o.today===null||s===null?null:o.today+v-s;});
@@ -205,7 +210,9 @@ dash.draw('lg-views',legend('views',ORDER));dash.draw('lg-views-fq',legend('view
 const by=(field,want,suf='',pre='')=>el=>{el.replaceChildren();const g=dash.data('sites');if(g.status!=='ok')return;
  ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const v=a[field],d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);const b=d.append('b');if(pre&&v>0)b.append('i').style('font-style','normal').text(pre);b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',field).text(fmt(v));if(suf&&v!==null)b.append('i').style('font-style','normal').text(suf);});};
 const mine=a=>/_me$/.test(a.id);
-dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));['today','total'].forEach(k=>dash.draw('k-v'+k,el=>{const t=dash.data('videototals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
+dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('k-today',el=>{const t=dash.data('todaytotal');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0].new_followers):'—';});
+dash.draw('by-today',el=>{el.replaceChildren();const g=dash.data('todaysites');if(g.status!=='ok')return;ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),v=a?a.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[k]);d.append('b').text((v>0?'+':'')+fmt(v));});});
+['today','total'].forEach(k=>dash.draw('k-v'+k,el=>{const t=dash.data('videototals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
 dash.draw('by-video',el=>{el.replaceChildren();const g=dash.data('videosites');if(g.status!=='ok')return;const h=d3.select(el).append('div');h.append('span').text('');['Today','Total'].forEach(x=>h.append('span').attr('class','r').text(x));
  ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),d=d3.select(el).append('div');d.append('span').text(NAMES[k]);['today','total'].forEach(f=>{const b=d.append('b').text(a?(f==='today'&&a[f]>0?'+':'')+fmt(a[f]):'—');});});});
 dash.draw('by-since',by('since_check',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
