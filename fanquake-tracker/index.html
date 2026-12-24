@@ -114,7 +114,8 @@
 
 <section class="fq-card" id="video"><h2>Video performance</h2>
 <p class="fq-sub">Hook rate is the share of views that lasted at least 3 seconds. Instagram doesn't report it here.</p>
-<div class="fq-scroll"><table data-source="videotable" data-row-key="post_id"><thead><tr><th data-field="title">Video</th><th class="l" data-field="site">Site</th><th data-field="views">Views</th><th data-field="viewers">People</th><th data-field="avg_watch_seconds">Avg. watch, sec</th><th data-field="watch_minutes">Total watch, min</th><th data-field="hook_rate">Hook rate %</th></tr></thead><tbody data-draw="video-rows"></tbody></table></div></section>
+<div class="fq-scroll"><table data-source="videotable" data-row-key="post_id"><thead><tr><th data-field="title">Video</th><th class="l" data-field="site">Site</th><th data-field="views">Views</th><th data-field="viewers">People</th><th data-field="avg_watch_seconds">Avg. watch, sec</th><th data-field="watch_minutes">Total watch, min</th><th data-field="hook_rate">Hook rate %</th></tr></thead><tbody id="video-body" data-draw="video-rows"></tbody></table></div>
+<button type="button" class="fq-more" id="video-more" aria-controls="video-body" aria-expanded="false" hidden></button></section>
 
 <section class="fq-card" id="comments"><h2>Comments on FanQuake accounts</h2>
 <div data-draw="comments" data-source="comments"></div></section>
@@ -245,7 +246,8 @@ document.getElementById('post-more').addEventListener('click',()=>{postAll=!post
 document.querySelectorAll('#fq-filter').forEach(e=>e.addEventListener('change',()=>dash.draw('post-rows')));
 document.querySelectorAll('.fq [data-sort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sort;sort={k,d:sort.k===k?-sort.d:(k==='title'||k==='site'?1:-1)};
  document.querySelectorAll('.fq [data-sort]').forEach(o=>o.closest('th').removeAttribute('aria-sort'));b.closest('th').setAttribute('aria-sort',sort.d<0?'descending':'ascending');dash.draw('post-rows');}));
-dash.draw('video-rows',el=>{el.replaceChildren();const g=dash.data('videotable');if(g.status!=='ok')return;g.data.forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);['views','viewers','avg_watch_seconds','watch_minutes','hook_rate'].forEach(k=>td(tr,p[k]));});});
+let videoAll=false;document.getElementById('video-more').addEventListener('click',()=>{videoAll=!videoAll;dash.draw('video-rows');if(!videoAll)document.getElementById('video-more').scrollIntoView({block:'center'});});
+dash.draw('video-rows',el=>{el.replaceChildren();const g=dash.data('videotable'),more=document.getElementById('video-more');more.hidden=true;if(g.status!=='ok')return;more.hidden=g.data.length<=3;more.textContent=videoAll?'Show fewer videos':'Show all '+g.data.length+' videos';more.setAttribute('aria-expanded',videoAll);g.data.slice(0,videoAll?undefined:3).forEach(p=>{const tr=d3.select(el).append('tr').attr('data-key',p.post_id);link(tr.append('td'),p.url,p.title);td(tr,p.site,1);['views','viewers','avg_watch_seconds','watch_minutes','hook_rate'].forEach(k=>td(tr,p[k]));});});
 dash.draw('comments',el=>{el.replaceChildren();const g=dash.data('comments');if(g.status!=='ok'){el.textContent=g.status==='error'?"The comments didn't load.":'—';return;}
  if(!g.data.length){el.textContent='No comments yet.';return;}
  [...g.data].sort((a,b)=>d3.descending(a.commented_at,b.commented_at)).slice(0,15).forEach(c=>{const d=d3.select(el).append('div').attr('class','fq-comment');d.append('div').text(c.comment);const s=d.append('div').attr('class','fq-sub');s.append('span').text(c.account+' · '+day(c.commented_at)+' · ');link(s,c.url,c.post);});});
