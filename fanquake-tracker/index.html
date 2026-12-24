@@ -36,6 +36,8 @@
 .fq th button{all:unset;cursor:pointer}.fq th button:hover{text-decoration:underline}.fq th button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq th[aria-sort] button{color:var(--color-fg);font-weight:600}
 .fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.fq-chart .fq-tot text{fill:var(--color-fg);font-weight:600;pointer-events:none;paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
+@media(min-width:1000px){.fq-kpis{grid-template-columns:repeat(12,minmax(0,1fr))!important}.fq-kpis>*{grid-column:span 3}.fq-kpis>:nth-child(n+5){grid-column:span 4}}
 .fq-more{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--cds-border);border-radius:var(--cds-radius);cursor:pointer}.fq-more[hidden]{display:none}.fq-more:hover{background:var(--color-border-line)}.fq-more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
 :root{--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-gap-xs:4px;--cds-gap-sm:10px;--cds-gap-md:18px;--cds-gap-xl:28px;--cds-pad-lg:20px;--cds-radius:10px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -43,7 +45,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#161615;--color-panel:#1f1f1d;--cds-surface-popover:#2a2a28;--color-border-line:#363633;--cds-border:#454541;--cds-chart-grid:#30302d;--color-fg:#f2f1ec;--color-fg-muted:#a8a79f;--cds-text-secondary:#a8a79f;--color-ok:#62c58a;--color-bad:#ee8279;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--color-fg);font:14px/1.45 var(--font-anthropic-sans)}main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
 .fq>*{min-width:0}select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-panel);color:inherit}
-.fq-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}.fq-chead>*{min-width:0;overflow-wrap:anywhere}.fq-chead>:last-child{flex:none}
+@media(max-width:999px){.fq-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}}.fq-chead>*{min-width:0;overflow-wrap:anywhere}.fq-chead>:last-child{flex:none}
 @media(max-width:480px){.fq-row select{width:100%}}
 </style></head><body><main>
 <div class="fq">
@@ -58,6 +60,7 @@
 <div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-by" data-draw="by-fq"></div></div>
 <div class="fq-card" id="kpi-li-followers"><p class="fq-sub">Randy's followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
 <div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
+<div class="fq-card" id="kpi-since"><p class="fq-sub">New followers since last update</p><div class="fq-big" data-draw="k-since" data-source="totals" data-row="0" data-field="since_check">—</div><div class="fq-by" data-draw="by-since"></div></div>
 <div class="fq-card" id="kpi-posts"><p class="fq-sub">Posts, last 7 days</p><div class="fq-big" data-draw="k-posts" data-source="totals" data-row="0" data-field="posts">—</div><div class="fq-by" data-draw="by-posts"></div></div>
 <div class="fq-card" id="kpi-eng"><p class="fq-sub">Likes, comments, shares, saves</p><div class="fq-big" data-draw="k-eng" data-source="totals" data-row="0" data-field="engagements">—</div><div class="fq-by" data-draw="by-eng"></div></div>
 <div class="fq-card" id="kpi-er"><p class="fq-sub">Engagement rate</p><div class="fq-big"><span data-draw="k-er" data-source="totals" data-row="0" data-field="engagement_rate">—</span>%</div><div class="fq-by" data-draw="by-er"></div></div>
@@ -157,20 +160,23 @@ dash.calc('sites',{title:'Each site, last 7 days',description:'Follower counts p
 dash.calc('totals',{title:'Totals, last 7 days',description:'Sums across every account.',inputs:['sites','posttable'],fn:(sites,posttable)=>{
  const s=(r,k)=>r.reduce((t,x)=>t+(x[k]||0),0),p=posttable||[],a=sites||[];if(!a.length)return [];
  const v=s(p,'views'),e=s(p,'engagements'),t=[...p].sort((x,y)=>(y.views||0)-(x.views||0))[0]||{};
- return [{fq_followers:s(a.filter(x=>!/_me$/.test(x.id)),'followers'),my_followers:s(a.filter(x=>/_me$/.test(x.id)),'followers'),new_followers:s(a,'new_followers_7d'),posts:p.length,views:v,engagements:e,engagement_rate:v?Math.round(e/v*1000)/10:null,top_post:t.title?t.title+' on '+t.site:'',top_views:t.views}];}});
+ return [{fq_followers:s(a.filter(x=>!/_me$/.test(x.id)),'followers'),my_followers:s(a.filter(x=>/_me$/.test(x.id)),'followers'),new_followers:s(a,'new_followers_7d'),since_check:s(a,'since_check'),posts:p.length,views:v,engagements:e,engagement_rate:v?Math.round(e/v*1000)/10:null,top_post:t.title?t.title+' on '+t.site:'',top_views:t.views}];}});
 
 const fmt=v=>v===null||v===undefined?'—':typeof v==='number'?d3.format(',')(v):v;
 const tot=k=>el=>{const t=dash.data('totals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k])||'—':'—';};
-Object.entries({'k-views':'views','top-post':'top_post','k-top':'top_views','k-fq':'fq_followers','k-me':'my_followers','k-new':'new_followers','k-posts':'posts','k-eng':'engagements','k-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,tot(k)));
+Object.entries({'k-views':'views','top-post':'top_post','k-top':'top_views','k-fq':'fq_followers','k-me':'my_followers','k-new':'new_followers','k-since':'since_check','k-posts':'posts','k-eng':'engagements','k-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,tot(k)));
 dash.draw('updated',el=>{const a=dash.data('accounts');el.textContent=a.status==='ok'&&a.data[0]?a.data[0].updated:'—';});
 
+const colTotals=(svg,D,x,y,v,bw,turn)=>svg.append('g').attr('class','fq-tot').selectAll('text').data(D.filter(d=>v(d)!==null)).join('text').attr('data-total',v).attr('text-anchor',turn?'start':'middle').attr('transform',d=>'translate('+(x(d)+bw/2+(turn?4:0))+','+(y(v(d))-5)+')'+(turn?' rotate(-90)':'')).text(d=>d3.format(',')(v(d)));
+const turned=(vals,step)=>d3.max(vals,v=>d3.format(',')(v||0).length)*7.5+4>step;
 function bars(el,field,label,keys){
  el.replaceChildren();const g=dash.data('daily');
  if(g.status!=='ok'){el.textContent=g.status==='error'?"This chart's data didn't load.":'—';return;}
  const col=COL;
  const last=d3.max(g.data,d=>d.date),days=[...new Set(g.data.map(d=>d.date))].sort().slice(-14);
  const rows=days.map(d=>{const o={date:d};keys.forEach(k=>{const r=g.data.find(x=>x.date===d&&x.account===k);o[k]=r?num(r[field]):null;});return o;});
- const W=el.clientWidth||320,H=230,m={t:10,r:6,b:24,l:44};
+ const sum=r=>keys.every(k=>r[k]===null)?null:d3.sum(keys,k=>r[k]||0);
+ const W=el.clientWidth||320,turn=turned(rows.map(sum),(W-50)/days.length),H=turn?260:240,m={t:turn?46:22,r:6,b:24,l:44};
  const x=d3.scaleBand(days,[m.l,W-m.r]).padding(.25),y=d3.scaleLinear([0,d3.max(rows,r=>d3.sum(keys,k=>r[k]||0))||1],[H-m.b,m.t]).nice(4);
  const f=d3.utcFormat('%b %-d'),dt=d=>new Date(d+'T00:00:00Z');
  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label+' by day, stacked by site');
@@ -179,6 +185,7 @@ function bars(el,field,label,keys){
  const step=Math.ceil(days.length/Math.max(1,Math.floor((W-m.l)/52)));
  svg.append('g').selectAll('text').data(days.filter((d,i)=>(days.length-1-i)%step===0)).join('text').attr('x',d=>x(d)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').text(d=>f(dt(d)));
  rows.forEach(r=>{let b=0;keys.forEach(k=>{if(!r[k])return;svg.append('rect').attr('x',x(r.date)).attr('width',x.bandwidth()).attr('y',y(b+r[k])).attr('height',y(b)-y(b+r[k])).style('fill',col[k]);b+=r[k];});});
+ colTotals(svg,rows,r=>x(r.date),y,sum,x.bandwidth(),turn);
  const tip=d3.select(el).append('div').attr('class','fq-tip').style('display','none');
  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r.date)-x.step()*.125).attr('width',x.step()).attr('y',0).attr('height',H-m.b).style('fill','transparent')
  .on('pointerenter pointerdown',(e,r)=>{tip.style('display','block').text('');tip.append('div').style('font-weight','600').text(f(dt(r.date)));keys.forEach(k=>{if(r[k]===null&&k!=='fb')return;tip.append('div').text(NAMES[k]+': '+(r[k]===null?'not reported yet':d3.format(',')(r[k])));});
@@ -190,7 +197,7 @@ dash.draw('lg-views',legend('views',ORDER));dash.draw('lg-views-fq',legend('view
 const by=(field,want,suf='',pre='')=>el=>{el.replaceChildren();const g=dash.data('sites');if(g.status!=='ok')return;
  ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const v=a[field],d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);const b=d.append('b');if(pre&&v>0)b.append('i').style('font-style','normal').text(pre);b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',field).text(fmt(v));if(suf&&v!==null)b.append('i').style('font-style','normal').text(suf);});};
 const mine=a=>/_me$/.test(a.id);
-dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
+dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('by-since',by('since_check',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
 dash.draw('chart-views',el=>bars(el,'views','Views',ORDER));
 dash.draw('chart-views-fq',el=>bars(el,'views',"Views without Randy's LinkedIn",NOLI));
 dash.draw('chart-followers',el=>bars(el,'new_followers','New followers',ORDER));
@@ -239,7 +246,7 @@ dash.calc('niltotals',{title:'NIL Sheet totals on LinkedIn',description:'Sums ac
 Object.entries({'n-issues':'issues','n-views':'views','n-avg':'average','n-best':'best','n-bestv':'best_views','n-likes':'likes','n-comments':'comments','n-shares':'shares','n-clicks':'link_clicks','n-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,el=>{const t=dash.data('niltotals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
 dash.draw('nil-updated',el=>{const a=dash.data('accounts');const r=a.status==='ok'?a.data.find(x=>x.id==='li_me'):null;el.textContent=r?r.updated:'—';});
 dash.draw('nil-chart',el=>{el.replaceChildren();const g=dash.data('niltable');if(g.status!=='ok'){el.textContent=g.status==='error'?"This chart's data didn't load.":'—';return;}
- const R=g.data,W=el.clientWidth||320,H=230,m={t:10,r:4,b:24,l:44};
+ const R=g.data,W=el.clientWidth||320,turn=turned(R.map(r=>r.views),(W-48)/R.length),H=turn?260:240,m={t:turn?46:22,r:4,b:24,l:44};
  const x=d3.scaleBand(R.map(r=>r.issue),[m.l,W-m.r]).padding(.2),y=d3.scaleLinear([0,d3.max(R,r=>r.views)||1],[H-m.b,m.t]).nice(4);
  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','LinkedIn views for each NIL Sheet issue');
  svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
@@ -247,6 +254,7 @@ dash.draw('nil-chart',el=>{el.replaceChildren();const g=dash.data('niltable');if
  const step=Math.max(1,Math.ceil(R.length/Math.max(1,Math.floor((W-m.l)/40))));
  svg.append('g').selectAll('text').data(R.filter((r,i)=>(R.length-1-i)%step===0)).join('text').attr('x',r=>x(r.issue)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').text(r=>'#'+r.issue);
  svg.append('g').selectAll('rect').data(R).join('rect').attr('x',r=>x(r.issue)).attr('width',x.bandwidth()).attr('y',r=>y(r.views||0)).attr('height',r=>y(0)-y(r.views||0)).style('fill',dash.colors[2]);
+ colTotals(svg,R,r=>x(r.issue),y,r=>r.views,x.bandwidth(),turn);
  const tip=d3.select(el).append('div').attr('class','fq-tip').style('display','none');
  svg.append('g').selectAll('rect').data(R).join('rect').attr('x',r=>x(r.issue)-x.step()*.1).attr('width',x.step()).attr('y',0).attr('height',H-m.b).style('fill','transparent')
  .on('pointerenter pointerdown',(e,r)=>{tip.style('display','block').text('');tip.append('div').style('font-weight','600').text('#'+r.issue+' · '+day(r.posted_at)+' · '+fmt(r.views)+' views');tip.append('div').text(r.headline||'');const w=tip.node().offsetWidth;tip.style('top','6px').style('left',Math.max(0,Math.min(W-w,x(r.issue)+x.bandwidth()/2-w/2))+'px');}).on('pointerleave',()=>tip.style('display','none'));});
