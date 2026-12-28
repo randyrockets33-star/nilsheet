@@ -38,7 +38,7 @@
 .fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
 .fq-chart .fq-tot text{fill:var(--color-fg);font-weight:600;pointer-events:none;paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
 @media(min-width:880px){.fq-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-.fq-gain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fq-day{font-size:18px;font-weight:600;color:var(--color-fg-muted)}.fq-day.fq-up{color:var(--color-ok)}.fq-day.fq-down{color:var(--color-bad)}.fq-by b.fq-up{color:var(--color-ok)}.fq-by b.fq-down{color:var(--color-bad)}.fq-by b.fq-flat,.fq-big.fq-flat{color:var(--color-fg-muted)}.fq-by b.fq-flat{font-weight:500}.fq-pair{display:flex;gap:28px}.fq-by.fq-by3 div{display:grid;grid-template-columns:1fr 4em 4em}.fq-by3 b,.fq-by3 .r{text-align:right}
+.fq-day.fq-in{font-size:inherit}.fq-stats .fq-td{display:block;font-style:normal;font-size:var(--cds-font-size-caption);font-weight:600;color:var(--color-fg-muted)}.fq-stats .fq-td.fq-up{color:var(--color-ok)}.fq-stats .fq-td.fq-down{color:var(--color-bad)}.fq-chead .fq-day{font-size:var(--cds-font-size-caption)}.fq-gain{display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap}.fq-day{font-size:18px;font-weight:600;color:var(--color-fg-muted)}.fq-day.fq-up{color:var(--color-ok)}.fq-day.fq-down{color:var(--color-bad)}.fq-by b.fq-up{color:var(--color-ok)}.fq-by b.fq-down{color:var(--color-bad)}.fq-by b.fq-flat,.fq-big.fq-flat{color:var(--color-fg-muted)}.fq-by b.fq-flat{font-weight:500}.fq-pair{display:flex;gap:28px}.fq-by.fq-by3 div{display:grid;grid-template-columns:1fr 4em 4em}.fq-by3 b,.fq-by3 .r{text-align:right}
 .fq-more{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--cds-border);border-radius:var(--cds-radius);cursor:pointer}.fq-more[hidden]{display:none}.fq-more:hover{background:var(--color-border-line)}.fq-more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
 :root{--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-gap-xs:4px;--cds-gap-sm:10px;--cds-gap-md:18px;--cds-gap-xl:28px;--cds-pad-lg:20px;--cds-radius:10px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -53,7 +53,8 @@
 <header>
 <h1 id="title">FanQuake Social Media Tracker</h1>
 <p class="fq-sub">Updated as of <span data-draw="updated" data-source="accounts" data-field="updated">—</span></p>
-<p class="fq-lead">Posts from the last 7 days have <b data-draw="k-views" data-source="totals" data-row="0" data-field="views">—</b> views. The most-viewed is <b data-draw="top-post" data-source="totals" data-row="0" data-field="top_post">—</b> with <b data-draw="k-top" data-source="totals" data-row="0" data-field="top_views">—</b>.</p>
+<p class="fq-lead">Posts from the last 7 days have <b data-draw="k-views" data-source="totals" data-row="0" data-field="views">—</b> views<span class="fq-day fq-in" data-draw="d-views" data-source="todayposts" data-where="id=all" data-field="views"></span>. The most-viewed is <b data-draw="top-post" data-source="totals" data-row="0" data-field="top_post">—</b> with <b data-draw="k-top" data-source="totals" data-row="0" data-field="top_views">—</b>.</p>
+<p class="fq-sub">Green, red or gray numbers show the change today, counted from the last check of the night before.</p>
 <p class="fq-sub">NIL Sheet, the free daily NIL brief: <a href="https://nilsheet.github.io" target="_blank" rel="noopener">nilsheet.github.io</a></p>
 </header>
 
@@ -61,12 +62,12 @@
 <div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-gain"><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-day" data-draw="d-fq" data-source="todaygroups" data-row="0" data-field="fq"></div></div><div class="fq-by fq-by3" data-draw="by-fq"></div></div>
 <div class="fq-card" id="kpi-li-followers"><p class="fq-sub">RK followers, all sites</p><div class="fq-gain"><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-day" data-draw="d-me" data-source="todaygroups" data-row="0" data-field="me"></div></div><div class="fq-by fq-by3" data-draw="by-me"></div></div>
 <div class="fq-card" id="kpi-video"><p class="fq-sub">Video views, today and all time</p><div class="fq-pair"><div><div class="fq-big" data-draw="k-vtoday" data-source="videototals" data-row="0" data-field="today">—</div><span class="fq-sub">today</span></div><div><div class="fq-big" data-draw="k-vtotal" data-source="videototals" data-row="0" data-field="total">—</div><span class="fq-sub">total</span></div></div><div class="fq-by fq-by3" data-draw="by-video"></div></div>
-<div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
+<div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-gain"><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-day" data-draw="d-new"></div></div><div class="fq-by fq-by3" data-draw="by-new"></div></div>
 <div class="fq-card" id="kpi-today"><p class="fq-sub">New followers today</p><div class="fq-big" data-draw="k-today" data-source="todaytotal" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-today"></div></div>
 <div class="fq-card" id="kpi-since"><p class="fq-sub">New followers since last update</p><div class="fq-big" data-draw="k-since" data-source="totals" data-row="0" data-field="since_check">—</div><div class="fq-by" data-draw="by-since"></div></div>
-<div class="fq-card" id="kpi-posts"><p class="fq-sub">Posts, last 7 days</p><div class="fq-big" data-draw="k-posts" data-source="totals" data-row="0" data-field="posts">—</div><div class="fq-by" data-draw="by-posts"></div></div>
-<div class="fq-card" id="kpi-eng"><p class="fq-sub">Likes, comments, shares, saves</p><div class="fq-big" data-draw="k-eng" data-source="totals" data-row="0" data-field="engagements">—</div><div class="fq-by" data-draw="by-eng"></div></div>
-<div class="fq-card" id="kpi-er"><p class="fq-sub">Engagement rate</p><div class="fq-big"><span data-draw="k-er" data-source="totals" data-row="0" data-field="engagement_rate">—</span>%</div><div class="fq-by" data-draw="by-er"></div></div>
+<div class="fq-card" id="kpi-posts"><p class="fq-sub">Posts, last 7 days</p><div class="fq-gain"><div class="fq-big" data-draw="k-posts" data-source="totals" data-row="0" data-field="posts">—</div><div class="fq-day" data-draw="d-posts" data-source="todayposts" data-where="id=all" data-field="posts"></div></div><div class="fq-by fq-by3" data-draw="by-posts"></div></div>
+<div class="fq-card" id="kpi-eng"><p class="fq-sub">Likes, comments, shares, saves</p><div class="fq-gain"><div class="fq-big" data-draw="k-eng" data-source="totals" data-row="0" data-field="engagements">—</div><div class="fq-day" data-draw="d-eng" data-source="todayposts" data-where="id=all" data-field="engagements"></div></div><div class="fq-by fq-by3" data-draw="by-eng"></div></div>
+<div class="fq-card" id="kpi-er"><p class="fq-sub">Engagement rate</p><div class="fq-gain"><div class="fq-big"><span data-draw="k-er" data-source="totals" data-row="0" data-field="engagement_rate">—</span>%</div><div class="fq-day" data-draw="d-er" data-source="todayposts" data-where="id=all" data-field="engagement_rate"></div></div><div class="fq-by fq-by3" data-draw="by-er"></div></div>
 </section>
 
 <section class="fq-two">
@@ -89,13 +90,13 @@
 
 <section class="fq-card" id="nil-sheet" data-embeddable><h2>NIL Sheet on RK LinkedIn, every issue</h2>
 <p class="fq-sub">Updated as of <span data-draw="nil-updated" data-source="accounts" data-where="id=li_me" data-field="updated">—</span>. Starts with the first issue posted there.</p>
-<p class="fq-lead"><b data-draw="n-issues" data-source="niltotals" data-row="0" data-field="issues">—</b> issues have <b data-draw="n-views" data-source="niltotals" data-row="0" data-field="views">—</b> views, an average of <b data-draw="n-avg" data-source="niltotals" data-row="0" data-field="average">—</b> each. The best is <b data-draw="n-best" data-source="niltotals" data-row="0" data-field="best">—</b> with <b data-draw="n-bestv" data-source="niltotals" data-row="0" data-field="best_views">—</b>.</p>
+<p class="fq-lead"><b data-draw="n-issues" data-source="niltotals" data-row="0" data-field="issues">—</b> issues have <b data-draw="n-views" data-source="niltotals" data-row="0" data-field="views">—</b> views<span class="fq-day fq-in" data-draw="nd-views"></span>, an average of <b data-draw="n-avg" data-source="niltotals" data-row="0" data-field="average">—</b> each<span class="fq-day fq-in" data-draw="nd-avg"></span>. The best is <b data-draw="n-best" data-source="niltotals" data-row="0" data-field="best">—</b> with <b data-draw="n-bestv" data-source="niltotals" data-row="0" data-field="best_views">—</b>.</p>
 <div class="fq-stats fq-wide">
-<div><span>Likes</span><b data-draw="n-likes" data-source="niltotals" data-row="0" data-field="likes">—</b></div>
-<div><span>Comments</span><b data-draw="n-comments" data-source="niltotals" data-row="0" data-field="comments">—</b></div>
-<div><span>Reposts</span><b data-draw="n-shares" data-source="niltotals" data-row="0" data-field="shares">—</b></div>
-<div><span>Clicks to the site</span><b data-draw="n-clicks" data-source="niltotals" data-row="0" data-field="link_clicks">—</b></div>
-<div><span>Eng. rate %</span><b data-draw="n-er" data-source="niltotals" data-row="0" data-field="engagement_rate">—</b></div>
+<div><span>Likes</span><b data-draw="n-likes" data-source="niltotals" data-row="0" data-field="likes">—</b><em class="fq-td" data-draw="nd-likes"></em></div>
+<div><span>Comments</span><b data-draw="n-comments" data-source="niltotals" data-row="0" data-field="comments">—</b><em class="fq-td" data-draw="nd-comments"></em></div>
+<div><span>Reposts</span><b data-draw="n-shares" data-source="niltotals" data-row="0" data-field="shares">—</b><em class="fq-td" data-draw="nd-shares"></em></div>
+<div><span>Clicks to the site</span><b data-draw="n-clicks" data-source="niltotals" data-row="0" data-field="link_clicks">—</b><em class="fq-td" data-draw="nd-clicks"></em></div>
+<div><span>Eng. rate %</span><b data-draw="n-er" data-source="niltotals" data-row="0" data-field="engagement_rate">—</b><em class="fq-td" data-draw="nd-er"></em></div>
 </div>
 <div class="fq-chart" data-draw="nil-chart" data-source="niltable"></div>
 <div class="fq-scroll"><table data-source="niltable" data-row-key="post_id"><thead><tr>
@@ -131,7 +132,7 @@ const get=n=>{if(n in memo)return memo[n];return memo[n]=calcs[n]?calcs[n].fn(..
 const run=n=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{try{draws[n](el);}catch(e){console.error(n,e);}});
 const all=()=>Object.keys(draws).forEach(run);
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,150);});
-const load=()=>Promise.all(files.map(f=>fetch(f+'.csv?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.text();}).then(x=>{raw[f]=d3.csvParse(x,clean);}))).then(()=>{for(const k in memo)delete memo[k];state='ok';},e=>{console.error(e);if(state!=='ok')state='error';}).then(all);
+const load=()=>Promise.all(files.map(f=>fetch(f+'.csv?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.text();}).then(x=>{raw[f]=d3.csvParse(x,clean);}))).then(()=>fetch('daystart.csv?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{raw.daystart=d3.csvParse(x,clean);}).catch(()=>{raw.daystart=[];})).then(()=>{for(const k in memo)delete memo[k];state='ok';},e=>{console.error(e);if(state!=='ok')state='error';}).then(all);
 addEventListener('DOMContentLoaded',load);setInterval(load,600000);
 return {colors:['#3b6fd4','#d9775f','#2f9e77','#c9973a','#8a63d2','#4a9ec9','#cf5f97','#6b8e3d'],
 data:n=>state==='ok'?{status:'ok',data:get(n)}:{status:state,data:null},
@@ -167,6 +168,16 @@ dash.calc('todaysites',{title:'New followers today by site',description:'Followe
  const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),d=daily||[],day=d.reduce((m,r)=>D(r.date)>m?D(r.date):m,'');
  return d.filter(r=>D(r.date)===day).map(r=>({id:r.account,date:day,new_followers:n(r.new_followers)}));}});
 dash.calc('todaygroups',{title:'New followers today, FanQuake and RK',description:'Followers gained on the current day, added up for the FanQuake accounts and for the RK accounts.',inputs:['todaysites'],fn:r=>{const a=(r||[]).filter(x=>x.new_followers!==null),s=f=>{const b=a.filter(f);return b.length?b.reduce((t,x)=>t+x.new_followers,0):null;};return a.length?[{date:a[0].date,fq:s(x=>!/_me$/.test(x.id)),me:s(x=>/_me$/.test(x.id))}]:[];}});
+dash.calc('todayposts',{title:"Today's change on each site",description:"For posts from the last 7 days: posts made today, and the views, likes, comments, shares and saves added since the last check of the day before. Left empty when that earlier check isn't on file.",inputs:['posts','posttable','daily','sites','daystart'],fn:(posts,table,daily,sites,start)=>{
+ const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),day=(daily||[]).reduce((m,r)=>D(r.date)>m?D(r.date):m,'');if(!day)return [];
+ const ago=(d,k)=>new Date(Date.parse(d+'T00:00:00Z')-k*864e5).toISOString().slice(0,10),S=(start||[]).filter(r=>D(r.day)===day),B={},P={};S.forEach(r=>B[r.post_id]=r);(posts||[]).forEach(p=>P[p.post_id]=p);
+ const E=['likes','comments','shares','saves'],sum=(a,f)=>{let t=0;for(const x of a){const v=f(x);if(v===null)return null;t+=v;}return t;},r1=x=>Math.round(x*10)/10;
+ const was=S.filter(r=>D(r.posted_at)>=ago(day,7)),rate=(a,cap)=>{const v=a.reduce((t,r)=>t+(n(r.views)||0),0),e=a.reduce((t,r)=>t+E.reduce((q,k)=>q+(n(r[k])||0),0),0);return v&&(!cap||e<=v)?r1(e/v*100):null;};
+ const add=(p,k)=>{const v=n(p[k]);if(D(p.posted_at)===day)return v||0;if(!S.length)return null;const b=B[p.post_id];return !b||v===null||n(b[k])===null?0:v-n(b[k]);};
+ const seen=p=>{const q=P[p.post_id]||{};return D(p.posted_at)===day?n(p.views)||0:D(q.day_start_date)===day&&n(q.views_day_start)!==null?(n(p.views)||0)-n(q.views_day_start):null;};
+ const row=(id,a,w,now,cap)=>{const o={id,date:day,posts:a.filter(p=>D(p.posted_at)===day).length,views:sum(a,seen)};E.forEach(k=>o[k]=sum(a,p=>add(p,k)));o.engagements=E.some(k=>o[k]===null)?null:E.reduce((t,k)=>t+o[k],0);const b=rate(w,cap);o.engagement_rate=b===null||now===null||now===undefined?null:r1(now-b);return o;};
+ const T=table||[],V=T.reduce((t,p)=>t+(p.views||0),0),G=T.reduce((t,p)=>t+(p.engagements||0),0);
+ return [row('all',T,was,V?r1(G/V*100):null,false),...(sites||[]).map(s=>row(s.id,T.filter(p=>p.account===s.id),was.filter(r=>r.account===s.id),s.engagement_rate,true))];}});
 dash.calc('todaytotal',{title:'New followers today, all sites',description:'Followers gained on the current day across every account.',inputs:['todaysites'],fn:r=>{const a=(r||[]).filter(x=>x.new_followers!==null);return a.length?[{new_followers:a.reduce((t,x)=>t+x.new_followers,0)}]:[];}});
 dash.calc('videosites',{title:'Video views by site',description:"Views of every video, for the current day and in total. The day counts views since the last check of the day before.",inputs:['posts','daily'],fn:(posts,daily)=>{
  const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),day=(daily||[]).reduce((m,r)=>D(r.date)>m?D(r.date):m,''),by={};
@@ -191,7 +202,7 @@ function bars(el,field,label,keys){
  const last=d3.max(g.data,d=>d.date),days=[...new Set(g.data.map(d=>d.date))].sort().slice(-Math.min(14,Math.max(3,Math.floor(((el.clientWidth||320)-50)/32))));
  const rows=days.map(d=>{const o={date:d};keys.forEach(k=>{const r=g.data.find(x=>x.date===d&&x.account===k);o[k]=r?num(r[field]):null;});return o;});
  const sum=r=>keys.every(k=>r[k]===null)?null:d3.sum(keys,k=>r[k]||0);
- const W=el.clientWidth||320,tight=(W-50)/days.length<42,H=240,m={t:22,r:6,b:24,l:44};
+ const W=el.clientWidth||320,tight=(W-50)/days.length<42,H=240,m={t:22,r:6,b:24,l:50};
  const x=d3.scaleBand(days,[m.l,W-m.r]).padding(.25),y=d3.scaleLinear([0,d3.max(rows,r=>d3.sum(keys,k=>Math.max(0,r[k]||0)))||1],[H-m.b,m.t]).nice(4);
  const f=d3.utcFormat('%b %-d'),dt=d=>new Date(d+'T00:00:00Z');
  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label+' by day, stacked by site');
@@ -222,12 +233,22 @@ const byDay=want=>el=>{el.replaceChildren();const g=dash.data('sites'),t=dash.da
  const h=d3.select(el).append('div');h.append('span').text('');[T[0]?dayName(T[0].date).replace(/^t/,'T'):'Today','Total'].forEach(x=>h.append('span').attr('class','r').text(x));
  ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const q=T.find(x=>x.id===a.id),v=q?q.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);
  d.append('b').attr('class',tone(v)).text(plus(v));d.append('b').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field','followers').text(fmt(a.followers));});};
-dash.draw('by-fq',byDay(a=>!mine(a)));dash.draw('by-me',byDay(mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('k-today',bigDay('todaytotal','new_followers'));dash.draw('k-new',bigDay('totals','new_followers'));dash.draw('k-since',bigDay('totals','since_check'));
+dash.draw('by-fq',byDay(a=>!mine(a)));dash.draw('by-me',byDay(mine));dash.draw('k-today',bigDay('todaytotal','new_followers'));dash.draw('k-new',bigDay('totals','new_followers'));dash.draw('k-since',bigDay('totals','since_check'));
 dash.draw('by-today',el=>{el.replaceChildren();const g=dash.data('todaysites');if(g.status!=='ok')return;ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),v=a?a.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[k]);d.append('b').attr('class',tone(v)).text(plus(v));});});
 dash.draw('k-vtoday',bigDay('videototals','today'));['total'].forEach(k=>dash.draw('k-v'+k,el=>{const t=dash.data('videototals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
 dash.draw('by-video',el=>{el.replaceChildren();const g=dash.data('videosites');if(g.status!=='ok')return;const h=d3.select(el).append('div');h.append('span').text('');['Today','Total'].forEach(x=>h.append('span').attr('class','r').text(x));
  ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),d=d3.select(el).append('div');d.append('span').text(NAMES[k]);['today','total'].forEach(f=>{d.append('b').attr('class',a&&f==='today'?tone(a[f]):null).text(a?(f==='today'?plus(a[f]):fmt(a[f])):'—');});});});
-dash.draw('by-since',by('since_check',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
+dash.draw('by-since',by('since_check',()=>true,'','+'));
+const TD=(id,k)=>{const t=dash.data('todayposts'),r=t.status==='ok'&&t.data?t.data.find(x=>x.id===id):null;return r?{v:r[k],d:r.date}:{v:null};};
+const FD=id=>{const t=dash.data('todaysites'),r=t.status==='ok'&&t.data?t.data.find(x=>x.id===id):null;return r?{v:r.new_followers,d:r.date}:{v:null};};
+const tag=(el,q,c='fq-day')=>{const v=q.v;el.className=c+' '+(tone(v)||'');const x=v===null||v===undefined?'':plus(v)+' '+dayName(q.d);el.textContent=x&&/fq-in/.test(c)?' ('+x+')':x;};
+const byToday=(get,k,head,suf='')=>el=>{el.replaceChildren();const g=dash.data('sites');if(g.status!=='ok')return;const q0=get(ORDER[0]);
+ const h=d3.select(el).append('div');h.append('span').text('');[q0.d?dayName(q0.d).replace(/^t/,'T'):'Today',head].forEach(x=>h.append('span').attr('class','r').text(x));
+ ORDER.map(i=>g.data.find(a=>a.id===i)).filter(Boolean).forEach(a=>{const v=get(a.id).v,d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);d.append('b').attr('class',tone(v)).text(plus(v));
+ const b=d.append('b');b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',k).text(fmt(a[k]));if(suf&&a[k]!==null)b.append('i').style('font-style','normal').text(suf);});};
+Object.entries({'d-views':'views','d-posts':'posts','d-eng':'engagements','d-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,el=>tag(el,TD('all',k),k==='views'?'fq-day fq-in':'fq-day')));
+dash.draw('d-new',el=>{const t=dash.data('todaysites'),a=t.status==='ok'&&t.data?t.data.filter(x=>x.new_followers!==null):[];tag(el,a.length?{v:a.reduce((s,x)=>s+x.new_followers,0),d:a[0].date}:{v:null});});
+dash.draw('by-new',byToday(FD,'new_followers_7d','7 days'));dash.draw('by-posts',byToday(i=>TD(i,'posts'),'posts','7 days'));dash.draw('by-eng',byToday(i=>TD(i,'engagements'),'engagements','7 days'));dash.draw('by-er',byToday(i=>TD(i,'engagement_rate'),'engagement_rate','Rate','%'));
 dash.draw('chart-views',el=>bars(el,'views','Views',ORDER));
 dash.draw('chart-views-fq',el=>bars(el,'views',"Views without RK LinkedIn",NOLI));
 dash.draw('chart-followers',el=>bars(el,'new_followers','New followers',ORDER));
@@ -238,9 +259,9 @@ dash.draw('cards',el=>{
  s.data.forEach(a=>{const c=d3.select(el).append('div').attr('class','fq-card').attr('id','site-'+a.id);
  const mark=(q,k)=>q.attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',k);
  const h=c.append('div').attr('class','fq-chead');const l=h.append('div');l.append('div').style('font-weight','600').text(a.account);link(l.append('div').attr('class','fq-sub'),a.url,a.handle);
- const r=h.append('div').style('text-align','right');mark(r.append('div').attr('class','fq-big'),'followers').text(fmt(a.followers));r.append('div').attr('class','fq-sub').text('followers');
+ const r=h.append('div').style('text-align','right');mark(r.append('div').attr('class','fq-big'),'followers').text(fmt(a.followers));r.append('div').attr('class','fq-sub').text('followers');tag(r.append('div').node(),FD(a.id));
  const g=c.append('div').attr('class','fq-stats');
- const st=(k,n,suf='',pre='')=>{if(a[k]===null||a[k]===undefined)return;const d=g.append('div');d.append('span').text(n);const b=d.append('b');if(pre&&a[k]>0){b.append('i').style('font-style','normal').text(pre);b.attr('class','fq-up');}else if(pre&&a[k]<0)b.attr('class','fq-down');mark(b.append('i').style('font-style','normal'),k).text(fmt(a[k]));if(suf)b.append('i').style('font-style','normal').text(suf);};
+ const st=(k,n,suf='',pre='')=>{if(a[k]===null||a[k]===undefined)return;const d=g.append('div');d.append('span').text(n);const b=d.append('b');if(pre&&a[k]>0){b.append('i').style('font-style','normal').text(pre);b.attr('class','fq-up');}else if(pre&&a[k]<0)b.attr('class','fq-down');mark(b.append('i').style('font-style','normal'),k).text(fmt(a[k]));if(suf)b.append('i').style('font-style','normal').text(suf);const q=k==='new_followers_7d'?FD(a.id):TD(a.id,k);if(q.v!==null&&q.v!==undefined)tag(d.append('em').node(),q,'fq-td');};
  st('new_followers_7d','New, 7 days','','+');st('since_check','Since last check','','+');
  if(a.followers!==null||a.posts)st('posts','Posts');
  if(a.posts){st('views','Views');st('likes','Likes');st('comments','Comments');st('shares','Shares');st('saves','Saves');st('engagement_rate','Eng. rate','%');}
@@ -248,7 +269,7 @@ dash.draw('cards',el=>{
  if(a.id==='li_me'){const n=dash.data('niltotals'),t=n.status==='ok'&&n.data?n.data[0]:null;if(t){
  c.append('div').style('font-weight','600').style('margin-top','14px').style('padding-top','12px').style('border-top','1px solid var(--color-border-line)').text('All NIL Sheet issues since Nov 30');
  const w=c.append('div').attr('class','fq-stats');
- [['views','Views'],['issues','Issues'],['average','Avg. per issue'],['likes','Likes'],['comments','Comments'],['shares','Reposts'],['link_clicks','Site clicks'],['engagement_rate','Eng. rate %'],['best_views','Best issue, views']].forEach(([k,l])=>{const d=w.append('div');d.append('span').text(l);d.append('b').attr('data-source','niltotals').attr('data-row','0').attr('data-field',k).text(fmt(t[k]));});
+ [['views','Views'],['issues','Issues'],['average','Avg. per issue'],['likes','Likes'],['comments','Comments'],['shares','Reposts'],['link_clicks','Site clicks'],['engagement_rate','Eng. rate %'],['best_views','Best issue, views']].forEach(([k,l])=>{const d=w.append('div');d.append('span').text(l);d.append('b').attr('data-source','niltotals').attr('data-row','0').attr('data-field',k).text(fmt(t[k]));const q=ND(k);if(q.v!==null&&q.v!==undefined)tag(d.append('em').node(),q,'fq-td');});
  c.append('p').attr('class','fq-sub').style('margin-top','10px').append('a').attr('href','#nil-sheet').text('See every issue');}}
  if(a.note)c.append('p').attr('class','fq-sub').style('margin-top','10px').text(a.note.replace(/^Your /,"RK "));});});
 
@@ -279,10 +300,16 @@ dash.calc('niltable',{title:'NIL Sheet issues on LinkedIn',description:'Every NI
 dash.calc('niltotals',{title:'NIL Sheet totals on LinkedIn',description:'Sums across every NIL Sheet post on LinkedIn.',inputs:['niltable'],fn:(niltable)=>{
  const r=niltable||[];if(!r.length)return [];const s=k=>r.reduce((t,x)=>t+(x[k]||0),0),b=[...r].sort((x,y)=>(y.views||0)-(x.views||0))[0],v=s('views');
  return [{issues:r.length,views:v,average:Math.round(v/r.length),best:b.title.replace('NIL Sheet ',''),best_views:b.views,likes:s('likes'),comments:s('comments'),shares:s('shares'),link_clicks:s('link_clicks'),engagement_rate:v?Math.round((s('likes')+s('comments')+s('shares'))/v*1000)/10:null}];}});
+dash.calc('todaynil',{title:"Today's change, NIL Sheet posts",description:"What the NIL Sheet posts on LinkedIn added since the last check of the day before. Empty when that check isn't on file.",inputs:['niltotals','daystart','daily'],fn:(t,start,daily)=>{
+ const n=v=>v===null||v===undefined||v===''?0:+v,D=x=>String(x||'').slice(0,10),day=(daily||[]).reduce((m,r)=>D(r.date)>m?D(r.date):m,''),b=(start||[]).filter(r=>D(r.day)===day&&n(r.issue)),x=(t||[])[0];if(!b.length||!x)return [];
+ const s=k=>b.reduce((q,r)=>q+n(r[k]),0),V=s('views'),e=(s('likes')+s('comments')+s('shares'))/V*100,p=10;
+ return [{date:day,issues:x.issues-b.length,views:x.views-V,average:x.average-Math.round(V/b.length),likes:x.likes-s('likes'),comments:x.comments-s('comments'),shares:x.shares-s('shares'),link_clicks:x.link_clicks-s('link_clicks'),engagement_rate:Math.round((x.engagement_rate-Math.round(e*p)/p)*p)/p}];}});
+const ND=k=>{const t=dash.data('todaynil'),r=t.status==='ok'&&t.data?t.data[0]:null;return r?{v:r[k],d:r.date}:{v:null};};
+Object.entries({'nd-views':'views','nd-avg':'average'}).forEach(([d,k])=>dash.draw(d,el=>tag(el,ND(k),'fq-day fq-in')));Object.entries({'nd-likes':'likes','nd-comments':'comments','nd-shares':'shares','nd-clicks':'link_clicks','nd-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,el=>tag(el,ND(k),'fq-td')));
 Object.entries({'n-issues':'issues','n-views':'views','n-avg':'average','n-best':'best','n-bestv':'best_views','n-likes':'likes','n-comments':'comments','n-shares':'shares','n-clicks':'link_clicks','n-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,el=>{const t=dash.data('niltotals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
 dash.draw('nil-updated',el=>{const a=dash.data('accounts');const r=a.status==='ok'?a.data.find(x=>x.id==='li_me'):null;el.textContent=r?r.updated:'—';});
 dash.draw('nil-chart',el=>{el.replaceChildren();const g=dash.data('niltable');if(g.status!=='ok'){el.textContent=g.status==='error'?"This chart's data didn't load.":'—';return;}
- const R=g.data,cw=el.clientWidth||320,W=Math.max(cw,48+R.length*36),H=240,m={t:22,r:4,b:24,l:44};
+ const R=g.data,cw=el.clientWidth||320,W=Math.max(cw,48+R.length*36),H=240,m={t:22,r:4,b:24,l:50};
  if(W>cw)d3.select(el).append('p').attr('class','fq-sub').text('Newest issues are on the right. Slide the chart for older ones.');
  const roll=d3.select(el).append('div').style('overflow-x','auto'),box=roll.append('div').style('position','relative').style('width',W+'px');
  const x=d3.scaleBand(R.map(r=>r.issue),[m.l,W-m.r]).padding(.2),y=d3.scaleLinear([0,d3.max(R,r=>r.views)||1],[H-m.b,m.t]).nice(4);
