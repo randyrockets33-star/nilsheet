@@ -38,7 +38,7 @@
 .fq-row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
 .fq-chart .fq-tot text{fill:var(--color-fg);font-weight:600;pointer-events:none;paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
 @media(min-width:880px){.fq-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-.fq-pair{display:flex;gap:28px}.fq-by.fq-by3 div{display:grid;grid-template-columns:1fr 4em 4em}.fq-by3 b,.fq-by3 .r{text-align:right}
+.fq-gain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.fq-day{font-size:18px;font-weight:600;color:var(--color-fg-muted)}.fq-day.fq-up{color:var(--color-ok)}.fq-day.fq-down{color:var(--color-bad)}.fq-by b.fq-up{color:var(--color-ok)}.fq-by b.fq-down{color:var(--color-bad)}.fq-by b.fq-flat,.fq-big.fq-flat{color:var(--color-fg-muted)}.fq-by b.fq-flat{font-weight:500}.fq-pair{display:flex;gap:28px}.fq-by.fq-by3 div{display:grid;grid-template-columns:1fr 4em 4em}.fq-by3 b,.fq-by3 .r{text-align:right}
 .fq-more{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--cds-border);border-radius:var(--cds-radius);cursor:pointer}.fq-more[hidden]{display:none}.fq-more:hover{background:var(--color-border-line)}.fq-more:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .fq-comment{padding:10px 0;border-top:1px solid var(--color-border-line)}
 :root{--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-gap-xs:4px;--cds-gap-sm:10px;--cds-gap-md:18px;--cds-gap-xl:28px;--cds-pad-lg:20px;--cds-radius:10px;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -58,8 +58,8 @@
 </header>
 
 <section class="fq-kpis" id="totals" aria-label="Totals">
-<div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-by" data-draw="by-fq"></div></div>
-<div class="fq-card" id="kpi-li-followers"><p class="fq-sub">RK followers, all sites</p><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-by" data-draw="by-me"></div></div>
+<div class="fq-card" id="kpi-fq-followers"><p class="fq-sub">FanQuake followers, all sites</p><div class="fq-gain"><div class="fq-big" data-draw="k-fq" data-source="totals" data-row="0" data-field="fq_followers">—</div><div class="fq-day" data-draw="d-fq" data-source="todaygroups" data-row="0" data-field="fq"></div></div><div class="fq-by fq-by3" data-draw="by-fq"></div></div>
+<div class="fq-card" id="kpi-li-followers"><p class="fq-sub">RK followers, all sites</p><div class="fq-gain"><div class="fq-big" data-draw="k-me" data-source="totals" data-row="0" data-field="my_followers">—</div><div class="fq-day" data-draw="d-me" data-source="todaygroups" data-row="0" data-field="me"></div></div><div class="fq-by fq-by3" data-draw="by-me"></div></div>
 <div class="fq-card" id="kpi-video"><p class="fq-sub">Video views, today and all time</p><div class="fq-pair"><div><div class="fq-big" data-draw="k-vtoday" data-source="videototals" data-row="0" data-field="today">—</div><span class="fq-sub">today</span></div><div><div class="fq-big" data-draw="k-vtotal" data-source="videototals" data-row="0" data-field="total">—</div><span class="fq-sub">total</span></div></div><div class="fq-by fq-by3" data-draw="by-video"></div></div>
 <div class="fq-card" id="kpi-new"><p class="fq-sub">New followers, last 7 days</p><div class="fq-big" data-draw="k-new" data-source="totals" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-new"></div></div>
 <div class="fq-card" id="kpi-today"><p class="fq-sub">New followers today</p><div class="fq-big" data-draw="k-today" data-source="todaytotal" data-row="0" data-field="new_followers">—</div><div class="fq-by" data-draw="by-today"></div></div>
@@ -166,6 +166,7 @@ dash.calc('sites',{title:'Each site, last 7 days',description:'Follower counts p
 dash.calc('todaysites',{title:'New followers today by site',description:'Followers each account gained on the current day.',inputs:['daily'],fn:daily=>{
  const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),d=daily||[],day=d.reduce((m,r)=>D(r.date)>m?D(r.date):m,'');
  return d.filter(r=>D(r.date)===day).map(r=>({id:r.account,date:day,new_followers:n(r.new_followers)}));}});
+dash.calc('todaygroups',{title:'New followers today, FanQuake and RK',description:'Followers gained on the current day, added up for the FanQuake accounts and for the RK accounts.',inputs:['todaysites'],fn:r=>{const a=(r||[]).filter(x=>x.new_followers!==null),s=f=>{const b=a.filter(f);return b.length?b.reduce((t,x)=>t+x.new_followers,0):null;};return a.length?[{date:a[0].date,fq:s(x=>!/_me$/.test(x.id)),me:s(x=>/_me$/.test(x.id))}]:[];}});
 dash.calc('todaytotal',{title:'New followers today, all sites',description:'Followers gained on the current day across every account.',inputs:['todaysites'],fn:r=>{const a=(r||[]).filter(x=>x.new_followers!==null);return a.length?[{new_followers:a.reduce((t,x)=>t+x.new_followers,0)}]:[];}});
 dash.calc('videosites',{title:'Video views by site',description:"Views of every video, for the current day and in total. The day counts views since the last check of the day before.",inputs:['posts','daily'],fn:(posts,daily)=>{
  const n=v=>v===null||v===undefined||v===''?null:+v,D=x=>String(x||'').slice(0,10),day=(daily||[]).reduce((m,r)=>D(r.date)>m?D(r.date):m,''),by={};
@@ -179,7 +180,7 @@ dash.calc('totals',{title:'Totals, last 7 days',description:'Sums across every a
 
 const fmt=v=>v===null||v===undefined?'—':typeof v==='number'?d3.format(',')(v):v;
 const tot=k=>el=>{const t=dash.data('totals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k])||'—':'—';};
-Object.entries({'k-views':'views','top-post':'top_post','k-top':'top_views','k-fq':'fq_followers','k-me':'my_followers','k-new':'new_followers','k-since':'since_check','k-posts':'posts','k-eng':'engagements','k-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,tot(k)));
+Object.entries({'k-views':'views','top-post':'top_post','k-top':'top_views','k-fq':'fq_followers','k-me':'my_followers','k-posts':'posts','k-eng':'engagements','k-er':'engagement_rate'}).forEach(([d,k])=>dash.draw(d,tot(k)));
 dash.draw('updated',el=>{const a=dash.data('accounts');el.textContent=a.status==='ok'&&a.data[0]?a.data[0].updated:'—';});
 
 const colTotals=(svg,D,x,y,v,bw,tight,top=v)=>svg.append('g').attr('class','fq-tot').selectAll('text').data(D.filter(d=>v(d)!==null)).join('text').attr('data-total',v).attr('text-anchor','middle').attr('x',d=>x(d)+bw/2).attr('y',d=>y(Math.max(0,top(d)))-5).style('font-size',tight?'11px':null).text(d=>d3.format(',')(v(d)));
@@ -208,14 +209,24 @@ function bars(el,field,label,keys){
 const legend=(field,keys)=>el=>{el.replaceChildren();const g=dash.data('daily'),rows=g.status==='ok'?g.data:[];
  keys.forEach(k=>{const on=rows.some(r=>r.account===k&&num(r[field])>0),s=d3.select(el).append('span').attr('class',on?null:'fq-off');s.append('i').attr('class','fq-dot').style('background',COL[k]);s.append('span').text(NAMES[k]+(k==='li_me'&&field==='views'?', all posts':''));});};
 dash.draw('lg-views',legend('views',ORDER));dash.draw('lg-views-fq',legend('views',NOLI));dash.draw('lg-followers',legend('new_followers',ORDER));
+const tone=v=>v===null||v===undefined?null:v>0?'fq-up':v<0?'fq-down':'fq-flat';
 const by=(field,want,suf='',pre='')=>el=>{el.replaceChildren();const g=dash.data('sites');if(g.status!=='ok')return;
- ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const v=a[field],d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);const b=d.append('b');if(pre&&v>0)b.append('i').style('font-style','normal').text(pre);b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',field).text(fmt(v));if(suf&&v!==null)b.append('i').style('font-style','normal').text(suf);});};
+ ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const v=a[field],d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);const b=d.append('b');if(pre)b.attr('class',tone(v));if(pre&&v>0)b.append('i').style('font-style','normal').text(pre);b.append('i').style('font-style','normal').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field',field).text(fmt(v));if(suf&&v!==null)b.append('i').style('font-style','normal').text(suf);});};
 const mine=a=>/_me$/.test(a.id);
-dash.draw('by-fq',by('followers',a=>!mine(a)));dash.draw('by-me',by('followers',mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('k-today',el=>{const t=dash.data('todaytotal');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0].new_followers):'—';});
-dash.draw('by-today',el=>{el.replaceChildren();const g=dash.data('todaysites');if(g.status!=='ok')return;ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),v=a?a.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[k]);d.append('b').text((v>0?'+':'')+fmt(v));});});
-['today','total'].forEach(k=>dash.draw('k-v'+k,el=>{const t=dash.data('videototals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
+const plus=v=>v===null||v===undefined?'—':v===0?'0':(v<0?'\u2212':'+')+fmt(Math.abs(v));
+const dayName=d=>{const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return d===t?'today':d3.utcFormat('%b %-d')(new Date(d+'T00:00:00Z'));};
+const dayGain=k=>el=>{const t=dash.data('todaygroups'),r=t.status==='ok'&&t.data?t.data[0]:null,v=r?r[k]:null;el.className='fq-day'+(v>0?' fq-up':v<0?' fq-down':'');el.textContent=v===null||v===undefined?'':plus(v)+' '+dayName(r.date);};
+dash.draw('d-fq',dayGain('fq'));dash.draw('d-me',dayGain('me'));
+const bigDay=(id,k)=>el=>{const t=dash.data(id),v=t.status==='ok'&&t.data&&t.data[0]?t.data[0][k]:null;el.className='fq-big '+(tone(v)||'');el.textContent=plus(v);};
+const byDay=want=>el=>{el.replaceChildren();const g=dash.data('sites'),t=dash.data('todaysites');if(g.status!=='ok')return;const T=t.status==='ok'&&t.data?t.data:[];
+ const h=d3.select(el).append('div');h.append('span').text('');[T[0]?dayName(T[0].date).replace(/^t/,'T'):'Today','Total'].forEach(x=>h.append('span').attr('class','r').text(x));
+ ORDER.map(k=>g.data.find(a=>a.id===k)).filter(a=>a&&want(a)).forEach(a=>{const q=T.find(x=>x.id===a.id),v=q?q.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[a.id]);
+ d.append('b').attr('class',tone(v)).text(plus(v));d.append('b').attr('data-source','sites').attr('data-where','id='+a.id).attr('data-field','followers').text(fmt(a.followers));});};
+dash.draw('by-fq',byDay(a=>!mine(a)));dash.draw('by-me',byDay(mine));dash.draw('by-new',by('new_followers_7d',()=>true,'','+'));dash.draw('k-today',bigDay('todaytotal','new_followers'));dash.draw('k-new',bigDay('totals','new_followers'));dash.draw('k-since',bigDay('totals','since_check'));
+dash.draw('by-today',el=>{el.replaceChildren();const g=dash.data('todaysites');if(g.status!=='ok')return;ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),v=a?a.new_followers:null,d=d3.select(el).append('div');d.append('span').text(NAMES[k]);d.append('b').attr('class',tone(v)).text(plus(v));});});
+dash.draw('k-vtoday',bigDay('videototals','today'));['total'].forEach(k=>dash.draw('k-v'+k,el=>{const t=dash.data('videototals');el.textContent=t.status==='ok'&&t.data&&t.data[0]?fmt(t.data[0][k]):'—';}));
 dash.draw('by-video',el=>{el.replaceChildren();const g=dash.data('videosites');if(g.status!=='ok')return;const h=d3.select(el).append('div');h.append('span').text('');['Today','Total'].forEach(x=>h.append('span').attr('class','r').text(x));
- ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),d=d3.select(el).append('div');d.append('span').text(NAMES[k]);['today','total'].forEach(f=>{const b=d.append('b').text(a?(f==='today'&&a[f]>0?'+':'')+fmt(a[f]):'—');});});});
+ ORDER.forEach(k=>{const a=g.data.find(x=>x.id===k),d=d3.select(el).append('div');d.append('span').text(NAMES[k]);['today','total'].forEach(f=>{d.append('b').attr('class',a&&f==='today'?tone(a[f]):null).text(a?(f==='today'?plus(a[f]):fmt(a[f])):'—');});});});
 dash.draw('by-since',by('since_check',()=>true,'','+'));dash.draw('by-posts',by('posts',()=>true));dash.draw('by-eng',by('engagements',()=>true));dash.draw('by-er',by('engagement_rate',()=>true,'%'));
 dash.draw('chart-views',el=>bars(el,'views','Views',ORDER));
 dash.draw('chart-views-fq',el=>bars(el,'views',"Views without RK LinkedIn",NOLI));
