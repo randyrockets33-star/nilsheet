@@ -1,8 +1,8 @@
 post_id,account,title,type,posted_at,views,views_prior,viewers,likes,comments,shares,saves,follows,watch_minutes,avg_watch_seconds,views_3s,out_of_network_pct,link_clicks,headline,url,views_day_start,day_start_date
-x_me_runitback_dec29,x_me,Run it back? (Dec 29),Image,2026-12-29 16:57,,0,,,,,,,,,,,,,https://x.com/randyrockets/status/2138031782280790167,0,2026-12-29
-fb_runitback_dec29,fb,Run it back? (Dec 29),Image,2026-12-29 16:57,,0,,,,,,,,,,,,,https://www.facebook.com/170996613249205/posts/1611982410949927,0,2026-12-29
-ig_runitback_dec29,ig,Run it back? (Dec 29),Image,2026-12-29 16:57,,0,,0,0,,,,,,,,,,https://www.instagram.com/p/DhjGF0xDeZB/,0,2026-12-29
-lp_runitback_dec29,li_page,Run it back? (Dec 29),Image,2026-12-29 16:57,,0,,,,,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7543797439091113984/,0,2026-12-29
+x_me_runitback_dec29,x_me,Run it back? (Dec 29),Image,2026-12-29 16:57,,,,,,,,,,,,,,,https://x.com/randyrockets/status/2138031782280790167,0,2026-12-29
+fb_runitback_dec29,fb,Run it back? (Dec 29),Image,2026-12-29 16:57,,,,,,,,,,,,,,,https://www.facebook.com/170996613249205/posts/1611982410949927,0,2026-12-29
+ig_runitback_dec29,ig,Run it back? (Dec 29),Image,2026-12-29 16:57,,,,1,0,,,,,,,,,,https://www.instagram.com/p/DhjGF0xDeZB/,0,2026-12-29
+lp_runitback_dec29,li_page,Run it back? (Dec 29),Image,2026-12-29 16:57,,,,,,,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7543797439091113984/,0,2026-12-29
 x_me_whatcounts_dec29,x_me,What counts as a post? (Dec 29),Image,2026-12-29 12:58,3,3,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137971364699029941,0,2026-12-29
 fb_whatcounts_dec29,fb,What counts as a post? (Dec 29),Image,2026-12-29 12:57,7,7,7,1,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1611819724299529,0,2026-12-29
 ig_whatcounts_dec29,ig,What counts as a post? (Dec 29),Image,2026-12-29 12:57,6,6,3,3,1,0,0,0,,,,,,,https://www.instagram.com/p/DhiqnX2Dq7b/,0,2026-12-29
