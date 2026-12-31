@@ -140,6 +140,8 @@ const all=()=>Object.keys(draws).forEach(run);
 let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(all,150);});
 const load=()=>Promise.all(files.map(f=>fetch(f+'.csv?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.text();}).then(x=>{raw[f]=d3.csvParse(x,clean);}))).then(()=>fetch('daystart.csv?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(x=>{raw.daystart=d3.csvParse(x,clean);}).catch(()=>{raw.daystart=[];})).then(()=>{for(const k in memo)delete memo[k];state='ok';},e=>{console.error(e);if(state!=='ok')state='error';}).then(all);
 addEventListener('DOMContentLoaded',load);setInterval(load,600000);
+// Fresh numbers when someone comes back to a page they left open (phones stop the timer above)
+let lastSeen=Date.now();const comeBack=()=>{if(!document.hidden&&Date.now()-lastSeen>60000){lastSeen=Date.now();load()}};document.addEventListener('visibilitychange',comeBack);addEventListener('pageshow',comeBack);addEventListener('focus',comeBack);
 return {colors:['#3b6fd4','#d9775f','#2f9e77','#c9973a','#8a63d2','#4a9ec9','#cf5f97','#6b8e3d'],
 data:n=>state==='ok'?{status:'ok',data:get(n)}:{status:state,data:null},
 calc:(n,o)=>{calcs[n]=o;},draw:(n,f)=>{if(f)draws[n]=f;if(state!=='loading')run(n);}};})();
