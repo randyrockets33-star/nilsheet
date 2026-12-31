@@ -1,27 +1,27 @@
 post_id,account,title,type,posted_at,views,views_prior,viewers,likes,comments,shares,saves,follows,watch_minutes,avg_watch_seconds,views_3s,out_of_network_pct,link_clicks,headline,url,views_day_start,day_start_date
-fb_signed_dec30,fb,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,0,0,0,0,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1613215214159980,0,2026-12-30
-ig_signed_dec30,ig,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,0,0,0,0,0,0,0,,,,,,,,https://www.instagram.com/p/DhmGYVbjUGY/,0,2026-12-30
-lp_signed_dec30,li_page,Signed Jan. 4. New rules start.,Image,2026-12-30 20:58,199,0,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544220321772498944/,0,2026-12-30
-x_me_signed_dec30,x_me,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,7,0,,,,,,,,,,,,,https://x.com/randyrockets/status/2138454604840886668,0,2026-12-30
+fb_signed_dec30,fb,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,3,0,0,0,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1613215214159980,0,2026-12-30
+ig_signed_dec30,ig,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,0,0,1,0,0,0,0,,,,,,,,https://www.instagram.com/p/DhmGYVbjUGY/,0,2026-12-30
+lp_signed_dec30,li_page,Signed Jan. 4. New rules start.,Image,2026-12-30 20:58,224,199,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544220321772498944/,0,2026-12-30
+x_me_signed_dec30,x_me,Signed Jan. 4. New rules start.,Image,2026-12-30 20:57,27,7,,,,,,,,,,,,,https://x.com/randyrockets/status/2138454604840886668,0,2026-12-30
 fb_ownplay_dec30,fb,Call your own play.,Image,2026-12-30 16:57,8,8,6,1,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1613056810842487,0,2026-12-30
 ig_ownplay_dec30,ig,Call your own play.,Image,2026-12-30 16:57,8,8,4,1,0,0,0,,,,,,,,https://www.instagram.com/p/Dhlq4mkF1hR/,0,2026-12-30
-lp_ownplay_dec30,li_page,Call your own play.,Image,2026-12-30 16:57,35,31,,2,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544159816504610819/,0,2026-12-30
-x_me_ownplay_dec30,x_me,Call your own play.,Image,2026-12-30 16:57,17,14,,1,,,,,,,,,,,https://x.com/randyrockets/status/2138394162294612012,0,2026-12-30
+lp_ownplay_dec30,li_page,Call your own play.,Image,2026-12-30 16:57,36,35,,2,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544159816504610819/,0,2026-12-30
+x_me_ownplay_dec30,x_me,Call your own play.,Image,2026-12-30 16:57,20,17,,1,,,,,,,,,,,https://x.com/randyrockets/status/2138394162294612012,0,2026-12-30
 fb_link_dec30,fb,Who sent you that link? (Dec 30),Image,2026-12-30 13:00,11,11,8,1,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1612897967525038,0,2026-12-30
 ig_link_dec30,ig,Who sent you that link? (Dec 30),Image,2026-12-30 13:00,12,12,4,1,0,0,0,,,,,,,,https://www.instagram.com/p/DhlPwjJj_jw/,0,2026-12-30
 lp_link_dec30,li_page,Who sent you that link? (Dec 30),Image,2026-12-30 13:00,12,12,,2,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544100165398228993/,0,2026-12-30
-x_me_link_dec30,x_me,Who sent you that link? (Dec 30),Image,2026-12-30 13:00,12,12,,1,,,,,,,,,,,https://x.com/randyrockets/status/2138334511192572023,0,2026-12-30
-fb_pizza_dec30,fb,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:00,21,21,12,2,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1612794767535358,0,2026-12-30
+x_me_link_dec30,x_me,Who sent you that link? (Dec 30),Image,2026-12-30 13:00,13,12,,1,,,,,,,,,,,https://x.com/randyrockets/status/2138334511192572023,0,2026-12-30
+fb_pizza_dec30,fb,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:00,22,21,12,2,0,0,0,,,,,,,,https://www.facebook.com/170996613249205/posts/1612794767535358,0,2026-12-30
 ig_pizza_dec30,ig,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:00,13,13,6,1,0,0,0,,,,,,,,https://www.instagram.com/p/DhlCFNGG9DI/,0,2026-12-30
 lp_pizza_dec30,li_page,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:00,59,59,,1,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7544070036362035200/,0,2026-12-30
 x_me_pizza_dec30,x_me,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:00,24,24,,2,,,,,,,,,,,https://x.com/randyrockets/status/2138304158557929692,0,2026-12-30
-tt_pizza_dec30,tt_me,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:02,101,100,,0,0,,,,,,,,,,https://www.tiktok.com/@randykasper/video/7725127741988736270,0,2026-12-30
-tt_wafle,tt_me,USC star wanted out (voiceover),Video,2026-12-30 09:57,215,214,,4,1,,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7725111288556457230,0,2026-12-30
-li_104,li_me,NIL Sheet #104,Post,2026-12-30 09:04,514,502,333,1,2,0,,0,,,,49,,Wafle stays at USC after contract standoff; Trump sets a Jan. 4 East Room signing,https://www.linkedin.com/feed/update/urn:li:activity:7544040611109048321/,0,2026-12-30
-fb_rosebowl,fb,$105 for the Rose Bowl?,Image,2026-12-30 08:57,78,76,47,5,1,1,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1612678000880368,0,2026-12-30
+tt_pizza_dec30,tt_me,"4,000 likes or 40 pizzas?",Image,2026-12-30 11:02,102,101,,0,0,,,,,,,,,,https://www.tiktok.com/@randykasper/video/7725127741988736270,0,2026-12-30
+tt_wafle,tt_me,USC star wanted out (voiceover),Video,2026-12-30 09:57,216,215,,4,1,,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7725111288556457230,0,2026-12-30
+li_104,li_me,NIL Sheet #104,Post,2026-12-30 09:04,542,514,356,1,2,0,,0,,,,51,,Wafle stays at USC after contract standoff; Trump sets a Jan. 4 East Room signing,https://www.linkedin.com/feed/update/urn:li:activity:7544040611109048321/,0,2026-12-30
+fb_rosebowl,fb,$105 for the Rose Bowl?,Image,2026-12-30 08:57,81,78,48,5,1,1,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1612678000880368,0,2026-12-30
 ig_rosebowl,ig,$105 for the Rose Bowl?,Image,2026-12-30 08:57,7,7,4,1,0,0,0,0,,,,,,,https://www.instagram.com/p/Dhkz-KOFl4X/,0,2026-12-30
 lp_rosebowl,li_page,$105 for the Rose Bowl?,Image,2026-12-30 08:57,135,135,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7544039052551974912/,0,2026-12-30
-x_me_rosebowl,x_me,$105 for the Rose Bowl?,Image,2026-12-30 08:57,124,123,,0,,,,,,,,,,,https://x.com/randyrockets/status/2138273392746721361,0,2026-12-30
+x_me_rosebowl,x_me,$105 for the Rose Bowl?,Image,2026-12-30 08:57,124,124,,0,,,,,,,,,,,https://x.com/randyrockets/status/2138273392746721361,0,2026-12-30
 x_me_runitback_dec29,x_me,Run it back? (Dec 29),Image,2026-12-29 16:57,38,38,,1,,,,,,,,,,,https://x.com/randyrockets/status/2138031782280790167,27,2026-12-30
 fb_runitback_dec29,fb,Run it back? (Dec 29),Image,2026-12-29 16:57,31,31,13,1,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1611982410949927,7,2026-12-30
 ig_runitback_dec29,ig,Run it back? (Dec 29),Image,2026-12-29 16:57,11,11,6,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhjGF0xDeZB/,8,2026-12-30
@@ -30,31 +30,31 @@ x_me_whatcounts_dec29,x_me,What counts as a post? (Dec 29),Image,2026-12-29 12:5
 fb_whatcounts_dec29,fb,What counts as a post? (Dec 29),Image,2026-12-29 12:57,18,18,14,3,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1611819724299529,11,2026-12-30
 ig_whatcounts_dec29,ig,What counts as a post? (Dec 29),Image,2026-12-29 12:57,16,16,10,3,1,0,0,0,,,,,,,https://www.instagram.com/p/DhiqnX2Dq7b/,10,2026-12-30
 lp_whatcounts_dec29,li_page,What counts as a post? (Dec 29),Image,2026-12-29 12:58,36,36,,2,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543737021312196608/,29,2026-12-30
-x_me_norvell,x_me,Mike Norvell: paid not to coach,Post,2026-12-29 11:00,26,25,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137941825931424121,22,2026-12-30
+x_me_norvell,x_me,Mike Norvell: paid not to coach,Post,2026-12-29 11:00,26,26,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137941825931424121,22,2026-12-30
 fb_norvell,fb,Mike Norvell: paid not to coach,Image,2026-12-29 11:00,85,85,32,4,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1611714797643355,59,2026-12-30
 ig_norvell,ig,Mike Norvell: paid not to coach,Image,2026-12-29 11:00,39,39,11,2,0,0,0,0,,,,,,,https://www.instagram.com/p/DhidRxHGLf1/,23,2026-12-30
 lp_norvell,li_page,Mike Norvell: paid not to coach,Post,2026-12-29 11:00,205,205,,2,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543707623146094593/,195,2026-12-30
-tt_norvell,tt_me,Mike Norvell: paid not to coach,Image,2026-12-29 11:01,293,292,,4,0,,,,,,,,,,https://www.tiktok.com/@randykasper/video/7724756607048977678,134,2026-12-30
-li_103,li_me,NIL Sheet #103,Post,2026-12-29 09:08,1646,1635,1073,3,1,0,0,0,,,,41,,Football portal window stretched to Feb. 8; USC holds the key to a star's transfer,https://www.linkedin.com/feed/update/urn:li:activity:7543679411313639424/,1384,2026-12-30
+tt_norvell,tt_me,Mike Norvell: paid not to coach,Image,2026-12-29 11:01,294,293,,4,0,,,,,,,,,,https://www.tiktok.com/@randykasper/video/7724756607048977678,134,2026-12-30
+li_103,li_me,NIL Sheet #103,Post,2026-12-29 09:08,1653,1646,1078,3,1,0,0,0,,,,41,,Football portal window stretched to Feb. 8; USC holds the key to a star's transfer,https://www.linkedin.com/feed/update/urn:li:activity:7543679411313639424/,1384,2026-12-30
 x_me_onion,x_me,The Onion sponsored a bowl game,Image,2026-12-29 08:58,81,81,,2,0,0,,,,,,,,,https://x.com/randyrockets/status/2137911045150666834,71,2026-12-30
 fb_onion,fb,The Onion sponsored a bowl game,Image,2026-12-29 08:57,31,31,19,3,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1611605187654316,22,2026-12-30
 ig_onion,ig,The Onion sponsored a bowl game,Image,2026-12-29 08:57,17,17,10,2,0,0,0,0,,,,,,,https://www.instagram.com/p/DhiPMYiDfgV/,13,2026-12-30
 lp_onion,li_page,The Onion sponsored a bowl game,Image,2026-12-29 08:58,54,54,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543676705836552194/,54,2026-12-30
-x_me_chairs,x_me,Who filled the chairs?,Image,2026-12-28 16:57,101,100,,2,0,1,,,,,,,,,https://x.com/randyrockets/status/2137669405593006337,98,2026-12-30
+x_me_chairs,x_me,Who filled the chairs?,Image,2026-12-28 16:57,101,101,,2,0,1,,,,,,,,,https://x.com/randyrockets/status/2137669405593006337,98,2026-12-30
 fb_chairs,fb,Who filled the chairs?,Image,2026-12-28 16:57,40,40,18,1,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1610895597725275,40,2026-12-30
 ig_chairs,ig,Who filled the chairs?,Image,2026-12-28 16:57,20,20,12,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhghSu8F5Tj/,18,2026-12-30
 lp_chairs,li_page,Who filled the chairs?,Image,2026-12-28 16:57,44,44,,4,1,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543435094586294273/,43,2026-12-30
 tt_bowlpay,tt_me,Bowl game or payday?,Image,2026-12-28 15:00,220,220,,0,0,0,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7724447275207920927,176,2026-12-30
-x_me_retired,x_me,Retired. Still got fans.,Image,2026-12-28 12:58,122,121,,2,0,0,,,,,,,,,https://x.com/randyrockets/status/2137609065068986750,117,2026-12-30
+x_me_retired,x_me,Retired. Still got fans.,Image,2026-12-28 12:58,122,122,,2,0,0,,,,,,,,,https://x.com/randyrockets/status/2137609065068986750,117,2026-12-30
 fb_retired,fb,Retired. Still got fans.,Image,2026-12-28 12:57,61,61,34,3,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1610725911075577,61,2026-12-30
 ig_retired,ig,Retired. Still got fans.,Image,2026-12-28 12:57,18,18,10,2,0,0,0,0,,,,,,,https://www.instagram.com/p/DhgF3MljbFv/,15,2026-12-30
 lp_retired,li_page,Retired. Still got fans.,Image,2026-12-28 12:58,40,40,,3,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543374725243195392/,39,2026-12-30
-li_102,li_me,NIL Sheet #102,Post,2026-12-28 09:03,978,974,629,4,1,0,0,0,,,,38,,Trump eyes a Jan. 4 White House signing; Fresno State promotes from within,https://www.linkedin.com/feed/update/urn:li:activity:7543315567726845952/,966,2026-12-30
-x_me_bowlpay,x_me,Bowl game or payday?,Image,2026-12-28 08:58,22,21,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2137548651169714211,20,2026-12-30
+li_102,li_me,NIL Sheet #102,Post,2026-12-28 09:03,978,978,629,4,1,0,0,0,,,,38,,Trump eyes a Jan. 4 White House signing; Fresno State promotes from within,https://www.linkedin.com/feed/update/urn:li:activity:7543315567726845952/,966,2026-12-30
+x_me_bowlpay,x_me,Bowl game or payday?,Image,2026-12-28 08:58,22,22,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2137548651169714211,20,2026-12-30
 fb_bowlpay,fb,Bowl game or payday?,Image,2026-12-28 08:57,44,44,21,2,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1610515894429912,43,2026-12-30
 ig_bowlpay,ig,Bowl game or payday?,Image,2026-12-28 08:57,16,16,9,2,0,0,0,0,,,,,,,https://www.instagram.com/p/DhfqVWBDmZa/,15,2026-12-30
 lp_bowlpay,li_page,Bowl game or payday?,Image,2026-12-28 08:57,141,141,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543314262832631808/,141,2026-12-30
-x_me_starters,x_me,Starters locked up before the portal,Image,2026-12-27 20:58,67,66,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137367441743221076,65,2026-12-30
+x_me_starters,x_me,Starters locked up before the portal,Image,2026-12-27 20:58,67,67,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137367441743221076,65,2026-12-30
 fb_starters,fb,Starters locked up before the portal,Image,2026-12-27 20:57,44,44,15,1,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1609932807821554,42,2026-12-30
 ig_starters,ig,Starters locked up before the portal,Image,2026-12-27 20:57,25,25,10,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DheX-5HjWHa/,25,2026-12-30
 lp_starters,li_page,Starters locked up before the portal,Image,2026-12-27 20:57,98,98,,1,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7543133116563890176/,98,2026-12-30
@@ -71,7 +71,7 @@ x_me_capfix,x_me,20% cap. Fix coming?,Image,2026-12-27 09:41,16,16,,0,0,0,,,,,,,
 fb_capfix,fb,20% cap. Fix coming?,Image,2026-12-27 09:41,40,40,30,3,0,0,0,0,,,,,,,https://www.facebook.com/170996613249205/posts/1609436061204562,40,2026-12-30
 lp_capfix,li_page,20% cap. Fix coming?,Image,2026-12-27 09:41,40,40,,0,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:share:7542962786755039232/,40,2026-12-30
 ig_capfix,ig,20% cap. Fix coming?,Image,2026-12-27 09:40,10,10,6,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhdKjGEjhT-/,10,2026-12-30
-li_101,li_me,NIL Sheet #101,Post,2026-12-27 09:03,1163,1162,693,3,1,0,0,0,,,,22,,Backers expect a fix to the foreign-athlete cap; teams re-sign players before the portal,https://www.linkedin.com/feed/update/urn:li:activity:7542953269401264129/,1153,2026-12-30
+li_101,li_me,NIL Sheet #101,Post,2026-12-27 09:03,1163,1163,693,3,1,0,0,0,,,,22,,Backers expect a fix to the foreign-athlete cap; teams re-sign players before the portal,https://www.linkedin.com/feed/update/urn:li:activity:7542953269401264129/,1153,2026-12-30
 x_me_transferqb,x_me,Transfer QB market opens Jan. 4,Image,2026-12-26 20:58,145,145,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2137005060068442556,144,2026-12-30
 fb_transferqb,fb,Transfer QB market opens Jan. 4,Image,2026-12-26 20:57,38,38,21,2,0,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1608551327959702,38,2026-12-30
 ig_transferqb,ig,Transfer QB market opens Jan. 4,Image,2026-12-26 20:57,17,17,9,1,0,0,0,0,,,,,,,https://www.instagram.com/p/DhbzMXokbfG/,17,2026-12-30
@@ -85,7 +85,7 @@ x_me_pizza_dec26,x_me,Did the post sell pizza? (Dec 26),Image,2026-12-26 12:58,2
 lp_pizza_dec26,li_page,Did the post sell pizza? (Dec 26),Image,2026-12-26 12:58,17,17,,1,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7542650000523304961/,17,2026-12-30
 fb_pizza_dec26,fb,Did the post sell pizza? (Dec 26),Image,2026-12-26 12:57,85,85,51,4,0,1,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1608156481332520,83,2026-12-30
 ig_pizza_dec26,ig,Did the post sell pizza? (Dec 26),Image,2026-12-26 12:57,19,19,10,1,0,0,0,0,,,,,,,https://www.instagram.com/p/Dha8SJbpVHG/,19,2026-12-30
-li_100,li_me,NIL Sheet #100,Post,2026-12-26 09:03,1248,1247,710,2,3,0,1,0,,,,23,,Conferences plan for life without title games; foreign-athlete cap rattles rosters,https://www.linkedin.com/feed/update/urn:li:activity:7542590919301230592/,1245,2026-12-30
+li_100,li_me,NIL Sheet #100,Post,2026-12-26 09:03,1248,1248,710,2,3,0,1,0,,,,23,,Conferences plan for life without title games; foreign-athlete cap rattles rosters,https://www.linkedin.com/feed/update/urn:li:activity:7542590919301230592/,1245,2026-12-30
 x_me_titlegames,x_me,Power 4 title games are gone,Image,2026-12-26 08:57,17,17,,0,0,0,,,,,,,,,https://x.com/randyrockets/status/2136823833411600441,17,2026-12-30
 fb_titlegames,fb,Power 4 title games are gone,Image,2026-12-26 08:57,50,50,21,3,0,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1607952711352897,50,2026-12-30
 ig_titlegames,ig,Power 4 title games are gone,Image,2026-12-26 08:57,12,12,8,1,0,0,0,0,,,,,,,https://www.instagram.com/p/Dhagx21j5dn/,12,2026-12-30
@@ -102,7 +102,7 @@ x_me_alpha,x_me,The Denver Alpha,Video,2026-12-25 12:55,21,21,,1,0,0,,,,,,,,,htt
 lp_link,li_page,Who sent you that link?,Image,2026-12-25 12:55,15,15,,1,0,0,,,,,,,,,https://www.linkedin.com/feed/update/urn:li:activity:7542287035684880384/,15,2026-12-30
 fb_alpha,fb,The Denver Alpha,Video,2026-12-25 12:54,28,28,17,2,0,0,0,0,2.7,7,9,,,,https://www.facebook.com/reel/1818394612760404/,28,2026-12-30
 tt_alpha,tt_me,The Denver Alpha,Video,2026-12-25 10:36,72,72,,0,0,1,0,,,,,,,,https://www.tiktok.com/@randykasper/video/7723265817797758222,69,2026-12-30
-li_99,li_me,NIL Sheet #99,Post,2026-12-25 09:03,29328,29326,22302,7,7,0,0,2,,,,96,,Final college sports law text enrolled; Boise State's playoff money falls short,https://www.linkedin.com/feed/update/urn:li:activity:7542228642441977858/,29020,2026-12-30
+li_99,li_me,NIL Sheet #99,Post,2026-12-25 09:03,29328,29328,22302,7,7,0,0,2,,,,96,,Final college sports law text enrolled; Boise State's playoff money falls short,https://www.linkedin.com/feed/update/urn:li:activity:7542228642441977858/,29020,2026-12-30
 x_me_hockey,x_me,Hockey's 20% problem,Image,2026-12-25 08:57,20,20,,1,0,0,,,,,,,,,https://x.com/randyrockets/status/2136461479700210031,20,2026-12-30
 fb_hockey,fb,Hockey's 20% problem,Image,2026-12-25 08:57,67,67,31,5,3,0,0,0,,,,,,,https://www.facebook.com/1604932094988292/posts/1606883891459779,67,2026-12-30
 ig_hockey,ig,Hockey's 20% problem,Image,2026-12-25 08:57,16,16,9,2,0,0,0,0,,,,,,,https://www.instagram.com/p/DhX8ALGJTiy/,16,2026-12-30
@@ -170,7 +170,7 @@ ig_link,ig,Who sent you that link?,Image,2026-12-22 08:10,23,23,15,2,0,0,0,0,,,,
 ig_runitback,ig,Run it back?,Image,2026-12-22 08:09,42,42,23,2,0,0,0,1,,,,,,,https://www.instagram.com/p/DhQIKocj_5i/,40,2026-12-30
 ig_underwood,ig,No. 1 recruit enters the portal,Image,2026-12-22 08:01,19,19,11,3,0,0,0,0,,,,,,,https://www.instagram.com/p/DhQHMrJiTF7/,19,2026-12-30
 li_96,li_me,NIL Sheet #96,Link,2026-12-22 09:03,205,205,88,2,1,0,0,0,,,,19,0,Bryce Underwood leaves Michigan; Nike drops Kevin Durant but keeps his Texas NIL team,https://www.linkedin.com/feed/update/urn:li:share:7541141243251224576/,205,2026-12-30
-li_95,li_me,NIL Sheet #95,Link,2026-12-21,969,968,541,3,2,0,,0,,,,12,0,Now the new college sports law has to work; coaches push back on the international cap,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,954,2026-12-30
+li_95,li_me,NIL Sheet #95,Link,2026-12-21,970,969,541,3,2,0,,0,,,,12,0,Now the new college sports law has to work; coaches push back on the international cap,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,954,2026-12-30
 li_94,li_me,NIL Sheet #94,Link,2026-12-20,1142,1142,606,2,1,1,,0,,,,5,0,Congress sends the college sports bill to Trump; Miami ends Castellanos's run,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,1140,2026-12-30
 li_93,li_me,NIL Sheet #93,Link,2026-12-19,588,588,353,4,3,1,,0,,,,21,0,Appeals court keeps Castellanos in tonight's playoff game; Senate eyes a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,586,2026-12-30
 li_92,li_me,NIL Sheet #92,Link,2026-12-18,435,435,250,3,2,0,,0,,,,18,1,A Texas judge clears Texas Tech's QB; the Senate lines up a weekend vote,https://www.linkedin.com/in/randall-s-kasper-esq-9b52408/recent-activity/all/,431,2026-12-30
